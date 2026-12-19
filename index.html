@@ -727,7 +727,7 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <span class="pill-code mono">CÓDIGO CAFÉ &bull; SIGM-SMA-SIM-03</span>
+        <span class="pill-code mono">CÓDIGO CAFÉ &bull; ROBO CON VIOLENCIA - CONFLICTO SOCIAL</span>
         <button type="button" class="btn-ghost-dark" id="btnOpenAdmin">Panel Jefatura SMA</button>
       </div>
     </div>
@@ -741,7 +741,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Código de Alerta</div>
           <div class="kpi-val mono" style="color: #78350F;">CÓDIGO CAFÉ</div>
-          <div class="kpi-sub">Robo con violencia / Conflicto armado</div>
+          <div class="kpi-sub">Robo con violencia / Conflicto Social</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Extensión Evaluada</div>
@@ -755,8 +755,8 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Evidencia Oficial</div>
-          <div class="kpi-val">PDF + Registro</div>
-          <div class="kpi-sub">Constancia con folio y envío SMA</div>
+          <div class="kpi-val">Constancia de Participación</div>
+          <div class="kpi-sub">Al finalizar hacer el envío SMA</div>
         </div>
       </div>
 
@@ -769,7 +769,7 @@
         <div class="form-grid">
           <div class="form-group">
             <label for="inputNombre">Nombre Completo *</label>
-            <input type="text" id="inputNombre" class="form-control" placeholder="Ej. Juan Carlos Pérez López" autocomplete="name" />
+            <input type="text" id="inputNombre" class="form-control" placeholder="Ej. Jesus Ramírez Lucas" autocomplete="name" />
           </div>
 
           <div class="form-group">
@@ -795,7 +795,7 @@
               <option value="Operadores de Transporte">Operadores de Transporte</option>
               <option value="Mantenimiento / Talleres">Mantenimiento / Talleres</option>
               <option value="Vigilancia / Seguridad Patrimonial">Vigilancia / Seguridad Patrimonial</option>
-              <option value="Administración / RRHH / Jurídico / Calidad">Administración / RRHH / Jurídico / Calidad</option>
+              <option value="Administrativo / RRHH / Jurídico / Calidad">Administrativo / RRHH / Jurídico / Calidad</option>
               <option value="Almacén / Abastecimiento / Combustible">Almacén / Abastecimiento / Combustible</option>
               <option value="Infraestructura">Infraestructura</option>
               <option value="Operaciones / Supervisión / Gerencia">Operaciones / Supervisión / Gerencia</option>
@@ -811,11 +811,11 @@
 
         <div class="rules-grid">
           <div class="rule-box danger">
-            <h5>Regla de Oro: Preservación de la Vida</h5>
+            <h5>Prioridad: Preservación de la Vida</h5>
             <ul>
               <li><strong>Cero resistencia física</strong> y cooperación total ante sujetos armados.</li>
               <li>Prohibido grabar, fotografiar o difundir en redes sociales durante o después del evento.</li>
-              <li><strong>NO existe bloqueo remoto</strong> en las unidades; solo los autobuses tienen cámaras y la flota cuenta con <strong>GPS</strong>.</li>
+              <li><strong>SIN bloqueo remoto</strong> en las unidades; solo los autobuses tienen cámaras y la flota cuenta con <strong>GPS</strong>.</li>
             </ul>
           </div>
           <div class="rule-box safe">
@@ -829,7 +829,7 @@
         </div>
 
         <button type="button" class="btn btn-primary" id="btnStartSim">
-          Iniciar Simulacro Evaluado (Código Café)
+          INICIAR SIMULACRO
         </button>
       </div>
     </section>
@@ -869,7 +869,7 @@
     <section id="viewFail" class="hidden">
       <div class="card">
         <div class="status-banner fail">
-          <h2 style="font-size: 19px; margin-bottom: 6px;">Simulacro Detenido — Protocolo Vulnerado</h2>
+          <h2 style="font-size: 19px; margin-bottom: 6px;">Simulacro Detenido — No seguiste el protocolo</h2>
           <p id="failReasonText" style="font-size: 14px; font-weight: 600;"></p>
         </div>
 
@@ -879,7 +879,7 @@
         </div>
 
         <p class="section-desc">
-          El intento ha sido contabilizado. Repasa el criterio correcto y reinicia la evaluación para obtener tu Constancia de Capacitación.
+          El intento ha sido contabilizado. Repasa el criterio correcto y reinicia la evaluación para obtener tu Constancia de Participación.
         </p>
 
         <button type="button" class="btn btn-primary" id="btnRetry">
@@ -892,12 +892,12 @@
     <section id="viewSuccess" class="hidden">
       <div class="card">
         <div class="status-banner success">
-          <h2 style="font-size: 20px; margin-bottom: 6px;">Simulacro Acreditado Satisfactoriamente</h2>
+          <h2 style="font-size: 20px; margin-bottom: 6px;">Simulacro Ejecutado Satisfactoriamente</h2>
           <p id="successSummaryText" style="font-size: 14px; font-weight: 500;"></p>
         </div>
 
         <div id="syncStatusBox" class="sync-status">
-          Registrando evaluación en la base central de SMA (Google Sheets)...
+          Registrando evaluación en la base de datos de SMA (Google Sheets)...
         </div>
 
         <div class="kpi-grid">
@@ -921,7 +921,7 @@
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px;">
           <button type="button" class="btn btn-success" id="btnDownloadPdf">
-            Descargar Constancia Oficial (PDF)
+            Descargar Constancia de Participación
           </button>
           <button type="button" class="btn btn-secondary" id="btnNewSession">
             Finalizar y Volver al Inicio
@@ -950,7 +950,7 @@
   </main>
 
   <footer>
-    Solintegra del Golfo de México (SIGM) &bull; Departamento de Seguridad, Salud y Medio Ambiente (SMA) &bull; Poza Rica, Veracruz
+    Solintegra del Golfo de México (SIGM) &bull; Departamento de Seguridad y Medio Ambiente (SMA) &bull; Poza Rica, Veracruz
   </footer>
 
   <!-- MODAL PANEL JEFATURA SMA -->
@@ -1025,31 +1025,31 @@
         id: "BASE_PANUCO",
         shortName: "Base Operativa (Pánuco I y II)",
         title: "Módulo A: Intrusión y Conflicto Armado en Base Operativa (Pánuco I y II)",
-        description: "Escenario asignado para personal en instalaciones de Base Poza Rica (Pánuco I y II). Evalúa cierre de accesos imantados, Código Café, zonas vulnerables vs. refugios (BUNKER y Pánuco I), cero resistencia ante intrusión por portones abiertos, cadena de solicitud GPS vía SMA/UIPC, disciplina digital y cierre post-incidente.",
+        description: "Escenario asignado para personal en instalaciones de Base Poza Rica (Pánuco I y II). Evalúa cierre de accesos, conocimiento de zonas vulnerables y refugios, respuesta correcta ante intrusión por portones abiertos, cadena de comunicación con GPS/SMA/UIPC, disciplina y cierre post-incidente.",
         phases: [
           {
-            metricKey: "F1_Deteccion_Imantado_CodigoCafe",
-            metricLabel: "Detección, Cierre Imantado y Código Café",
+            metricKey: "F1_Deteccion_Confinamiento_CodigoCafe",
+            metricLabel: "Detección, Confinamiento y Código Café",
             isInjection: false,
-            title: "Fase 1: Conflicto Social Exterior y Cierre de Caseta",
-            situation: "Son las 11:20 hrs en Poza Rica. Se desata un conflicto social violento sobre la vialidad frente a Pánuco I y II y comienzan detonaciones de arma de fuego cerca del acceso. El oficial en caseta (con puertas de aluminio, cristal y ventanales por todos lados) observa a sujetos alterados aproximándose mientras hay personal en patios, talleres abiertos y comedor.",
+            title: "Fase 1: Conflicto Social Exterior y Cierre de Accesos",
+            situation: "Son las 11:20 hrs en Poza Rica. Se desata un conflicto social violento sobre la vialidad frente a Pánuco I y II y comienzan detonaciones de arma de fuego cerca del acceso. El oficial en caseta observa a sujetos alterados aproximándose mientras hay personal en patios, talleres y comedor.",
             question: "¿Cuál es la secuencia inmediata y correcta para el personal de caseta y la activación de la alerta?",
             options: [
               {
-                text: "Intentar cerrar de inmediato los accesos con mecanismo imantado, activar Código Café en el grupo 'Unidad Interna de Protección Civil' y resguardarse (pecho tierra bajo la barra de concreto si ya no es seguro abandonar la caseta).",
+                text: "Intentar cerrar de inmediato los accesos con mecanismo imantado, alertar sobre el Código Café directamente al área de SMA' y resguardarse (pecho tierra si ya no es seguro abandonar la caseta).",
                 correct: true
               },
               {
-                text: "Salir de la caseta hacia el exterior para persuadir a las personas, dejar las puertas imantadas abiertas para dar paso rápido y mandar instrucciones de resguardo al grupo 'Emergencias Solintegra'.",
+                text: "Salir de la caseta hacia el exterior para persuadir a las personas, dejar las puertas abiertas para dar paso rápido y mandar instrucciones de resguardo al grupo 'Emergencias Solintegra'.",
                 correct: false,
                 recovery: {
-                  errorContext: "Dejar accesos abiertos y salir a la calle expone la vida del oficial, y confundiste el canal táctico de WhatsApp.",
+                  errorContext: "Dejar accesos abiertos y salir a la calle expone la vida del colaborador, y confundiste el canal táctico de WhatsApp.",
                   question: "¿Qué acción física debe priorizar caseta y qué función cumple cada grupo de WhatsApp en un Código Café?",
-                  lesson: "Caseta debe cerrar accesos imantados y resguardarse (pecho tierra bajo la barra de concreto). 'Unidad Interna de Protección Civil' es para instrucciones tácticas a brigadas/UIPC; 'Emergencias Solintegra' es solo informativo para Directores y Subdirectores.",
+                  lesson: "Caseta debe cerrar accesos y resguardarse. 'Unidad Interna de Protección Civil' es para instrucciones tácticas a brigadas/UIPC; 'Emergencias Solintegra' es solo informativo para Directores y Subdirectores.",
                   options: [
-                    { text: "Cerrar accesos con mecanismo imantado y resguardarse; activar Código Café con instrucciones en 'Unidad Interna de Protección Civil' (dejando 'Emergencias Solintegra' como canal informativo a Directores/Subdirectores).", correct: true },
-                    { text: "Mantener el portón abierto y girar instrucciones paso a paso a los mecánicos dentro del grupo 'Emergencias Solintegra'.", correct: false },
-                    { text: "Esperar a que terminen las detonaciones para avisar por correo electrónico a la gerencia.", correct: false }
+                    { text: "Cerrar accesos y resguardarse; alertar sobre el Código Café al área de SMA para que se emitan instrucciones en 'Unidad Interna de Protección Civil' (dejando 'Emergencias Solintegra' como canal informativo a Directores/Subdirectores).", correct: true },
+                    { text: "Mantener el portón abierto y girar instrucciones a cada colaborador de quien tenga numero de telefono.", correct: false },
+                    { text: "Esperar a que terminen las detonaciones para avisar por correo electrónico al área de SMA.", correct: false }
                   ]
                 }
               },
@@ -1059,9 +1059,9 @@
                 recovery: {
                   errorContext: "Quedarse de pie frente a ventanales de cristal durante detonaciones genera riesgo mortal por proyectiles o esquirlas.",
                   question: "Al ser la caseta un punto de alta vulnerabilidad por sus puertas de aluminio y ventanas, ¿cómo debe protegerse el oficial si ya no puede desplazarse?",
-                  lesson: "Tras accionar el cierre de los accesos imantados, si no es seguro salir de la caseta, el oficial debe colocarse pecho tierra bajo la barra de concreto de las ventanillas de atención.",
+                  lesson: "Tras accionar el cierre de los accesos, si no es seguro salir de la caseta, el oficial debe colocarse pecho tierra bajo la barra de concreto.",
                   options: [
-                    { text: "Accionar el cierre de accesos imantados y colocarse pecho tierra bajo la barra de concreto de las ventanillas de atención.", correct: true },
+                    { text: "Accionar el cierre de accesos y colocarse pecho tierra bajo la barra de concreto.", correct: true },
                     { text: "Ocultarse detrás de la puerta de aluminio con cristal mirando hacia la calle.", correct: false },
                     { text: "Salir corriendo hacia el comedor abierto para avisar a gritos.", correct: false }
                   ]
@@ -1071,41 +1071,41 @@
           },
           {
             metricKey: "F2_Repliegue_Zonas_Seguras",
-            metricLabel: "Zonas Vulnerables vs. Refugios Sólidos",
+            metricLabel: "Zonas Vulnerables vs. Refugios Seguros",
             isInjection: false,
             title: "Fase 2: Repliegue desde Áreas Abiertas hacia Refugios",
-            situation: "Se confirma la alerta Código Café en el grupo 'Unidad Interna de Protección Civil'. Hay colaboradores trabajando en patios de maniobras, talleres sin puertas y áreas de comedor. Los disparos se escuchan cada vez más cerca del perímetro de ambas bases.",
+            situation: "Se confirma la alerta Código Café en el grupo 'Unidad Interna de Protección Civil'. Hay colaboradores trabajando en patios de maniobras, talleres y en áreas de comedor. Los disparos se escuchan cada vez más cerca del perímetro de ambas bases.",
             question: "¿Qué decisión de resguardo aplica correctamente para el personal de Pánuco I y Pánuco II?",
             options: [
               {
-                text: "Desalojar patios, talleres y comedores (áreas abiertas) y replegarse a muros sólidos: en Pánuco I (sala de juntas, baños con ventanas muy pequeñas/extractores o centro del almacén de materiales) y en Pánuco II (área administrativa BUNKER con puerta reforzada).",
+                text: "Desalojar patios, talleres y comedores (áreas abiertas) y replegarse a espacios cerrados: en Pánuco I (sala de juntas, o área central del almacén de materiales) y en Pánuco II (área administrativa BUNKER).",
                 correct: true
               },
               {
                 text: "Agruparse en el comedor o permanecer en los talleres de mantenimiento junto a las unidades estacionadas para proteger las herramientas y equipos.",
                 correct: false,
                 recovery: {
-                  errorContext: "Patios de maniobras, talleres y comedores son áreas abiertas sin puertas de acceso seguro: ofrecen nula protección.",
+                  errorContext: "Patios de maniobras, talleres y comedores son áreas abiertas sin puertas: ofrecen nula protección.",
                   question: "¿Cuáles son las áreas identificadas como refugio seguro en Base Pánuco I por carecer de ventanales expuestos o ser de difícil acceso?",
-                  lesson: "En Pánuco I los refugios seguros son la sala de juntas, los baños (ventanas muy pequeñas y extractores) y el área central del almacén de materiales; en Pánuco II es el BUNKER administrativo.",
+                  lesson: "En Pánuco I los refugios seguros son la sala de juntas, los baños y el área central del almacén de materiales; en Pánuco II es el BUNKER administrativo.",
                   options: [
-                    { text: "La sala de juntas, los baños (ventanas muy pequeñas y extractores) y el área central del almacén de materiales.", correct: true },
+                    { text: "La sala de juntas, los baños y el área central del almacén de materiales.", correct: true },
                     { text: "El comedor, el patio de maniobras y la entrada del taller abierto.", correct: false },
                     { text: "El interior de las cabinas de vehículos estacionados junto al portón.", correct: false }
                   ]
                 }
               },
               {
-                text: "Subir al mayor número de colaboradores a camionetas utilitarias y acelerar hacia la calle para evacuar la zona del conflicto.",
+                text: "Subir al mayor número de colaboradores a camionetas utilitarias y apresurarse hacia la calle para evacuar la zona del conflicto.",
                 correct: false,
                 recovery: {
                   errorContext: "Salir a la vialidad durante un conflicto armado exterior expone a todo el personal al fuego cruzado y bloqueos.",
                   question: "Cuando el conflicto armado ocurre en el exterior de las bases, ¿qué principio táctico rige en Pánuco I y II?",
-                  lesson: "No se evacúa hacia la calle en medio de detonaciones; se ejecuta repliegue interno hacia zonas de muro sólido (sala de juntas, baños, almacén central en Pánuco I o BUNKER en Pánuco II).",
+                  lesson: "No se evacúa hacia la calle en medio de detonaciones; se ejecuta repliegue interno hacia espacios cerrados.",
                   options: [
                     { text: "Repliegue interno inmediato hacia zonas de resguardo de muro sólido (sala de juntas, baños, almacén central o BUNKER) lejos de la calle.", correct: true },
                     { text: "Evacuación vehicular masiva por el portón principal a máxima velocidad.", correct: false },
-                    { text: "Reunirse en el punto de reunión externo de la banqueta.", correct: false }
+                    { text: "Reunirse en el punto de reunión externo de la calle.", correct: false }
                   ]
                 }
               }
@@ -1115,7 +1115,7 @@
             metricKey: "F3_Intrusion_Portones_CeroResistencia",
             metricLabel: "Intrusión por Portones Abiertos y Cero Resistencia",
             isInjection: true,
-            title: "Fase 3 (Inyección 1): Intrusión Armada por Portones Abiertos",
+            title: "Fase 3 (Imprevisto 1): Intrusión Armada por Portones Abiertos",
             situation: "ALERTA CRÍTICA: Debido a que el mismo personal de Solintegra dejó abiertos los portones de acceso vehicular, dos sujetos armados aprovechan el caos exterior, ingresan corriendo al patio y encañonan a un mecánico rezagado y al guardia exigiendo las llaves de una camioneta estacionada y sus pertenencias.",
             question: "¿Cuál es la actuación obligatoria bajo el protocolo de Solintegra ante esta intrusión?",
             options: [
@@ -1128,7 +1128,7 @@
                 correct: false,
                 recovery: {
                   errorContext: "Bloquear la salida a sujetos armados o resistirse físicamente eleva drásticamente la probabilidad de disparos letales.",
-                  question: "¿Cuál es la política innegociable de Solintegra frente a un asalto con arma de fuego y qué originó esta vulnerabilidad?",
+                  question: "¿Cuál es la mejor opción frente a un asalto con arma de fuego y qué originó esta vulnerabilidad?",
                   lesson: "Dejar los portones vehiculares abiertos facilitó la intrusión. Una vez frente a sujetos armados, la regla absoluta es cero resistencia física y cooperación total para preservar la vida.",
                   options: [
                     { text: "Cero resistencia física y cooperación total para salvar vidas; la vulnerabilidad provino de haber dejado abiertos los portones de acceso vehicular.", correct: true },
@@ -1157,25 +1157,25 @@
             metricKey: "F4_Notificacion_UIPC_SMA_GPS",
             metricLabel: "Cadena de Notificación a UIPC/SMA y Capacidades GPS/Cámaras",
             isInjection: true,
-            title: "Fase 4 (Inyección 2): Reporte a UIPC/SMA y Mito del Bloqueo Remoto",
-            situation: "Los intrusos escapan con la camioneta utilitaria. El guardia está resguardado y a salvo. Un compañero por radio le grita: '¡Marca directo a GPS ahorita para que activen el bloqueo remoto del motor y descarguen las cámaras de la camioneta!'.",
+            title: "Fase 4 (Imprevisto 2): Reporte a UIPC/SMA",
+            situation: "Los intrusos escapan con la camioneta utilitaria. El guardia está resguardado y a salvo. Un compañero le grita: '¡Marca directo a GPS ahorita para que nos pasen las coordenadas y seguirlos!'.",
             question: "¿Cuál es la cadena correcta de notificación y qué capacidades tecnológicas REALES tiene Solintegra?",
             options: [
               {
-                text: "El guardia notifica de inmediato al Responsable de la UIPC o al área de SMA; es el Responsable de la UIPC o el área de SMA quien solicita el monitoreo a GPS, sabiendo que NO hay bloqueo remoto y que únicamente los autobuses cuentan con cámaras.",
+                text: "El guardia notifica de inmediato al Responsable de la UIPC o al área de SMA; es el Responsable de la UIPC o el área de SMA quien solicita el monitoreo a GPS, para obtener la mayor cantidad de información segun las herramientas disponibles.",
                 correct: true
               },
               {
-                text: "El guardia debe llamar directamente al proveedor de GPS para activar el paro remoto de motor y pedirle el video en vivo de las cámaras de la camioneta.",
+                text: "El guardia debe llamar directamente al área de GPS para actuar por cuenta propia.",
                 correct: false,
                 recovery: {
-                  errorContext: "Rompiste la cadena de notificación y asumiste tecnología inexistente (paro remoto y cámaras en camionetas).",
+                  errorContext: "Rompiste la cadena de notificación y atención de emergencias.",
                   question: "¿A quién debe notificar el guardia la sustracción y quién solicita formalmente el monitoreo a GPS?",
-                  lesson: "El guardia notifica al Responsable de la UIPC o al área de SMA; ellos son quienes solicitan el monitoreo a GPS. Ninguna unidad tiene bloqueo remoto y solo los autobuses tienen cámaras.",
+                  lesson: "El guardia notifica al Responsable de la UIPC o al área de SMA; ellos son quienes solicitan el monitoreo a GPS.",
                   options: [
-                    { text: "El guardia notifica al Responsable de la UIPC o al área de SMA, y son ellos quienes solicitan el monitoreo al área de GPS (sin bloqueo remoto; solo autobuses tienen cámaras).", correct: true },
-                    { text: "El guardia ejecuta el bloqueo remoto desde la computadora de la caseta.", correct: false },
-                    { text: "Cualquier colaborador puede pedir directo a GPS que apague la unidad y baje el video de la camioneta.", correct: false }
+                    { text: "El guardia notifica al Responsable de la UIPC o al área de SMA, y son ellos quienes solicitan el monitoreo al área de GPS.", correct: true },
+                    { text: "El guardia hace el monitoreo remoto desde la computadora de la caseta.", correct: false },
+                    { text: "Cualquier colaborador puede pedir directo a GPS la información de las unidades de solintegra.", correct: false }
                   ]
                 }
               },
@@ -1184,23 +1184,23 @@
                 correct: false,
                 recovery: {
                   errorContext: "Retrasar la notificación a UIPC/SMA impide el seguimiento oportuno por GPS y la coordinación con el 911.",
-                  question: "Respecto a la tecnología de la flota de Solintegra, ¿cuál afirmación es 100% verdadera?",
-                  lesson: "No existe bloqueo remoto; sí contamos con monitoreo GPS (solicitado por UIPC/SMA) y únicamente las unidades tipo autobús cuentan con cámaras.",
+                  question: "Si durante la emergencia una persona externa se comunica a tu numero de atención a clientes con la intensión de extorsonar diciendo que tienen rehenes y necesitan que hagas algo para que no les dañen, ¿cuál afirmación es 100% verdadera?",
+                  lesson: "__",
                   options: [
-                    { text: "NO contamos con bloqueo remoto; sí contamos con monitoreo GPS y únicamente las unidades tipo autobús tienen cámaras.", correct: true },
-                    { text: "Todas las camionetas y autobuses cuentan con bloqueo remoto satelital y cámaras 360°.", correct: false },
-                    { text: "Las unidades no tienen GPS ni cámaras de ningún tipo.", correct: false }
+                    { text: "No debo dar ningun tipo de información y debo colgar y dar aviso inmediato al brigadista mas cercano para activar los protocolos adecuados ante extorsiones telefónicas", correct: true },
+                    { text: "Acceder a todas las peticiones y dar la información que me solicite el delincuente", correct: false },
+                    { text: "Pasarle el numero de otras personas de la organización para traspasar la responsabilidad y riesgo", correct: false }
                   ]
                 }
               }
             ]
           },
           {
-            metricKey: "F5_Disciplina_Digital_Camino_Bunker",
-            metricLabel: "Disciplina Digital en Trayecto al BUNKER",
+            metricKey: "F5_Disciplina_Digital_Resguardo",
+            metricLabel: "Disciplina Digital en Trayecto al Resguardo",
             isInjection: true,
-            title: "Fase 5 (Inyección 3): Intento de Grabación Camino al BUNKER",
-            situation: "En Base Pánuco II, el personal administrativo se desplaza rápidamente hacia el área conocida como BUNKER (la cual tiene puerta reforzada y NO cuenta con ninguna ventana). Mientras caminan hacia el BUNKER, un colaborador se detiene en el pasillo exterior a sacar su celular para grabar a los sujetos y mandar el video a grupos personales.",
+            title: "Fase 5 (Imprevisto 3): Intento de Grabación Camino al Refugio",
+            situation: "En Base Pánuco II, el personal administrativo se desplaza rápidamente hacia el área conocida como BUNKER (la cual tiene puerta reforzada y NO cuenta con ninguna ventana). Mientras caminan hacia el refugio, un colaborador se detiene en el pasillo exterior a sacar su celular para grabar a los sujetos y mandar el video a grupos personales.",
             question: "¿Cómo debe actuar el equipo frente a esta conducta durante el trayecto al BUNKER?",
             options: [
               {
@@ -1211,18 +1211,18 @@
                 text: "Permitirle grabar unos segundos en el trayecto hacia el BUNKER para entregarlo como prueba y luego pedirle que busque una ventana dentro del BUNKER para seguir filmando.",
                 correct: false,
                 recovery: {
-                  errorContext: "Detenerse a grabar en el trayecto retrasa el resguardo y expone al grupo; además, el BUNKER no tiene ventanas.",
-                  question: "¿Por qué está estrictamente prohibido grabar camino al BUNKER o difundir videos del incidente?",
-                  lesson: "Grabar en el trayecto deja al colaborador expuesto, delata ubicación por luz/sonido y provoca represalias. Además el BUNKER no tiene ventanas, lo que precisamente lo hace un refugio seguro con puerta reforzada.",
+                  errorContext: "Detenerse a grabar en el trayecto retrasa el resguardo y expone al grupo.",
+                  question: "¿Por qué está estrictamente prohibido grabar camino resguardarse o difundir videos del incidente?",
+                  lesson: "Grabar en el trayecto deja al colaborador expuesto, delata ubicación por luz/sonido y provoca represalias. Además puede brindar información delicada a los delincuentes.",
                   options: [
-                    { text: "Porque expone al colaborador en área vulnerable, delata la ruta de resguardo hacia el BUNKER (que no tiene ventanas) y genera riesgo de represalias si se difunde.", correct: true },
+                    { text: "Porque expone al colaborador en área vulnerable, delata la ruta de resguardo y genera riesgo de represalias si se difunde.", correct: true },
                     { text: "Porque la empresa cobra derechos de autor por cualquier video grabado en instalaciones.", correct: false },
                     { text: "Solo está prohibido si se sube a TikTok; en WhatsApp familiar sí se permite.", correct: false }
                   ]
                 }
               },
               {
-                text: "Dejarlo solo en el pasillo grabando y cerrar la puerta del BUNKER sin advertirle que guarde el teléfono.",
+                text: "Dejarlo solo en el pasillo grabando y cerrar la puerta del refugio sin advertirle que guarde el teléfono.",
                 correct: false,
                 recovery: {
                   errorContext: "Dejar a un compañero expuesto grabando frente a la entrada compromete su vida y revela dónde está oculto el resto del personal.",
@@ -1238,11 +1238,11 @@
             ]
           },
           {
-            metricKey: "F6_Criterio_Salida_Trasera_Bunker",
-            metricLabel: "Uso Táctico del BUNKER y Salida Trasera",
+            metricKey: "F6_Salida_de_Emergencia",
+            metricLabel: "Uso Táctico del BUNKER y Salida de Emergencia",
             isInjection: true,
-            title: "Fase 6 (Inyección 4): Pánico y Salida Trasera por Malla Ciclónica",
-            situation: "Todo el equipo de Pánuco II está dentro del BUNKER con la puerta reforzada cerrada e intacta. Se escuchan voces en el patio exterior. Un compañero entra en crisis de pánico y quiere abrir de inmediato la salida trasera para saltar la malla ciclónica hacia el predio vecino, sin saber si hay peligro atrás y sin que nadie intente abrir la puerta del BUNKER.",
+            title: "Fase 6 (Imprevisto 4): Pánico y Salida de Emergencia",
+            situation: "Todo el equipo de Pánuco II está dentro del BUNKER con la puerta reforzada cerrada e intacta. Se escuchan voces en el patio exterior. Un compañero entra en crisis de pánico y quiere salir por atras del bunker hacia el predio vecino, sin saber si hay peligro y sin que haya intentos de itrusión al Bunker por parte de los delincuentes.",
             question: "¿Qué decisión táctica es correcta respecto al uso de la salida trasera del BUNKER?",
             options: [
               {
@@ -1253,8 +1253,8 @@
                 text: "Abrir inmediatamente la salida trasera y hacer que todo el personal salte la malla ciclónica sin verificar, abandonando el resguardo reforzado aunque nadie los ataque.",
                 correct: false,
                 recovery: {
-                  errorContext: "Abandonar un refugio seguro con puerta reforzada sin necesidad expone a personal (incluso con lesiones al brincar la malla) a un exterior no verificado.",
-                  question: "¿Cuándo corresponde realmente utilizar la salida trasera del BUNKER hacia la malla ciclónica?",
+                  errorContext: "Abandonar un refugio seguro con puerta reforzada sin necesidad expone a personal (incluso con lesiones tener que superar obstaculos) a un exterior no verificado.",
+                  question: "¿Cuándo corresponde realmente utilizar la salida trasera del BUNKER hacia otro el predio colindante?",
                   lesson: "La salida trasera hacia otro predio lejos de la calle se utiliza exclusivamente como escape de último recurso si el resguardo en el BUNKER se ve comprometido y se verifica que la ruta trasera está libre de amenaza.",
                   options: [
                     { text: "Solo como ruta alterna de último recurso si la puerta/resguardo del BUNKER es comprometido y la salida trasera hacia el predio vecino está libre de peligro.", correct: true },
@@ -1283,7 +1283,7 @@
             metricKey: "F7_Autorizacion_Salida_SMA_UIPC",
             metricLabel: "Silencio Engañoso y Autoridad de Salida",
             isInjection: true,
-            title: "Fase 7 (Inyección 5): Silencio Exterior y Control de Salida",
+            title: "Fase 7 (Imprevisto 5): Silencio Exterior y Control de Salida",
             situation: "Han transcurrido 4 minutos de silencio total en la calle. En Pánuco I, varios trabajadores resguardados en los baños y en el centro del almacén de materiales comienzan a abrir las puertas diciendo: 'Ya no se oye nada, vamos a salir al patio a revisar nuestras motos y ver si rompieron algo'.",
             question: "¿Cuál es la regla estricta para abandonar los refugios en Pánuco I y II?",
             options: [
@@ -1325,7 +1325,7 @@
             metricKey: "F8_PostIncidente_Escena_Coordinacion",
             metricLabel: "Preservación de Escena y Coordinación SMA/Gerencia/Jurídico/RRHH",
             isInjection: true,
-            title: "Fase 8 (Inyección 6): Cierre Post-Incidente y Cadena Interdepartamental",
+            title: "Fase 8 (Imprevisto 6): Cierre Post-Incidente y Cadena Interdepartamental",
             situation: "El área de SMA autoriza oficialmente la salida segura con elementos del 911 ya presentes en la base. Al realizar el conteo, detectan a un compañero con crisis nerviosa severa, objetos dejados por los intrusos junto al portón vehicular, una cerradura forzada y la unidad sustraída bajo seguimiento GPS.",
             question: "¿Qué conjunto de acciones cierra correctamente el protocolo post-incidente en SIGM?",
             options: [
@@ -1418,7 +1418,7 @@
             metricKey: "R2_Despojo_Cero_Resistencia",
             metricLabel: "Interceptación Armada y Cero Resistencia",
             isInjection: true,
-            title: "Fase 2 (Inyección Ruta 1): Despojo con Violencia en Tránsito",
+            title: "Fase 2 (Imprevisto 1): Despojo con Violencia en Tránsito",
             situation: "Un vehículo te cierra el paso antes de poder maniobrar. Dos sujetos armados rodean la unidad, golpean la puerta del operador y exigen agresivamente que bajes y entregues la unidad y tus pertenencias.",
             question: "¿Cómo debes reaccionar frente a los sujetos armados?",
             options: [
@@ -1460,12 +1460,12 @@
             metricKey: "R3_Pasajeros_Capacidades_Flota",
             metricLabel: "Manejo de Pasajeros y Capacidades Reales (GPS/Cámaras)",
             isInjection: true,
-            title: "Fase 3 (Inyección Ruta 2): Mito del Bloqueo Remoto y Cámaras",
-            situation: "En una unidad de transporte de personal (autobús), varios pasajeros entran en pánico cuando los sujetos exigen el desalojo. Uno grita: '¡No entregues el autobús, que en la base activen ahorita el bloqueo remoto del motor para inmovilizarlo!'.",
-            question: "¿Qué debes comunicar con serenidad y qué tecnología REAL respalda a la flota de SIGM?",
+            title: "Fase 3 (Imprevisto 2): Manejo de Pasajeros",
+            situation: "En una unidad de transporte de personal (autobús), varios pasajeros entran en pánico cuando los sujetos exigen el desalojo. Uno grita: '¡No entregues el autobús, que les bloqueen la unidad!'.",
+            question: "¿Qué debes comunicar con serenidad a los pasajeros de tu unidad?",
             options: [
               {
-                text: "Dar indicaciones breves y serenas para cooperar y descender en orden sin confrontar; tener claro que NO existe bloqueo remoto, pero el GPS y las cámaras a bordo (exclusivas de autobuses) apoyarán la gestión posterior con autoridades.",
+                text: "Dar indicaciones breves y serenas para cooperar y descender en orden sin confrontar; y que el GPS y las cámaras a bord apoyarán la gestión posterior con autoridades.",
                 correct: true
               },
               {
@@ -1502,7 +1502,7 @@
             metricKey: "R4_Fuego_Cruzado_Cobertura",
             metricLabel: "Fuego Cruzado y Cobertura Física en Carretera",
             isInjection: true,
-            title: "Fase 4 (Inyección Ruta 3): Detonaciones y Fuego Cruzado en Vía",
+            title: "Fase 4 (Imprevisto 3): Detonaciones y Fuego Cruzado en Vía",
             situation: "Segundos después de bajar de la unidad y alejarte unos metros, se desata un enfrentamiento con disparos de arma de fuego sobre la carretera muy cerca de tu posición.",
             question: "¿Qué maniobra de autoprotección física debes aplicar en ese instante?",
             options: [
@@ -1544,7 +1544,7 @@
             metricKey: "R5_Disciplina_Digital_Ruta",
             metricLabel: "Silencio Operativo y Cero Difusión Digital",
             isInjection: true,
-            title: "Fase 5 (Inyección Ruta 4): Grabación y Redes Sociales en Resguardo",
+            title: "Fase 5 (Imprevisto 4): Grabación y Redes Sociales en Resguardo",
             situation: "Mientras permaneces resguardado pecho tierra en una cuneta junto con dos colaboradores, uno de ellos saca su teléfono con el volumen alto para grabar los disparos y transmitir en vivo en un grupo de Facebook de transportistas.",
             question: "¿Qué instrucción debes darle de inmediato respecto al uso de celulares?",
             options: [
@@ -1557,7 +1557,7 @@
                 correct: false,
                 recovery: {
                   errorContext: "Las transmisiones en vivo en redes sociales NO sustituyen al 911, delatan dónde estás escondido y exponen a represalias.",
-                  question: "¿Cuál es la política estricta de Solintegra sobre grabación y redes sociales durante un Código Café?",
+                  question: "¿Cuál es la mejor practica sobre grabación y redes sociales durante un Código Café?",
                   lesson: "Prohibido estrictamente grabar, tomar fotos o difundir en redes sociales durante o después del evento; el teléfono se usa en silencio y solo para contacto de auxilio seguro.",
                   options: [
                     { text: "Prohibición absoluta de grabar, fotografiar o difundir en redes sociales; mantener teléfonos en silencio y brillo mínimo.", correct: true },
@@ -1586,7 +1586,7 @@
             metricKey: "R6_Cadena_CodigoCafe_GPS_Ruta",
             metricLabel: "Activación de Código Café, 911 y Solicitud GPS vía SMA/UIPC",
             isInjection: true,
-            title: "Fase 6 (Inyección Ruta 5): Reporte Oficial y Activación de GPS",
+            title: "Fase 6 (Imprevisto 5): Reporte Oficial y Activación de GPS",
             situation: "El enfrentamiento termina y los sujetos huyen con la unidad. Logras resguardarte ileso en un comercio seguro fuera de la carretera. Debes activar el auxilio y lograr el rastreo del vehículo.",
             question: "¿Cuál es la ruta correcta de notificación y solicitud de monitoreo GPS?",
             options: [
@@ -1628,8 +1628,8 @@
             metricKey: "R7_Permanencia_Punto_Seguro",
             metricLabel: "Control de Salida Segura y No Retorno al Punto de Riesgo",
             isInjection: true,
-            title: "Fase 7 (Inyección Ruta 6): Silencio Engañoso y Retorno Prematuro",
-            situation: "A los 5 minutos de silencio, una persona en el comercio te dice que 'ya se calmó la carretera' y te sugiere caminar de regreso al punto del bloqueo para buscar tu mochila o pedir aventón (raite) a cualquier vehículo que pase.",
+            title: "Fase 7 (Imprevisto 6): Silencio Engañoso y Retorno Prematuro",
+            situation: "A los 5 minutos de silencio, una persona te dice que 'ya se calmó la carretera' y te sugiere caminar de regreso al punto del bloqueo para buscar tu mochila o pedir aventón a cualquier vehículo que pase.",
             question: "¿Qué decisión garantiza tu seguridad antes de moverte del punto de resguardo?",
             options: [
               {
@@ -1651,7 +1651,7 @@
                 }
               },
               {
-                text: "Hacer la parada a un vehículo particular desconocido en la carretera para volver rápido a tu base foránea.",
+                text: "Hacer la parada a un vehículo particular desconocido en la carretera para volver rápido a tu base/ casa.",
                 correct: false,
                 recovery: {
                   errorContext: "Abordar un vehículo desconocido en una zona de conflicto activo representa un riesgo grave de secuestro o nueva agresión.",
@@ -1670,7 +1670,7 @@
             metricKey: "R8_Cierre_Ruta_Juridico_RRHH",
             metricLabel: "Cierre Post-Incidente, Preservación y Coordinación Integral",
             isInjection: true,
-            title: "Fase 8 (Inyección Ruta 7): Atención Integral, Denuncia y Confidencialidad",
+            title: "Fase 8 (Imprevisto 7): Atención Integral, Denuncia y Confidencialidad",
             situation: "Llegan autoridades (911) y personal de apoyo de Solintegra. Presentas temblor y crisis nerviosa por la experiencia; además se debe dar trámite legal al robo de la unidad (y rescate de video si se trató de un autobús) y un medio local te pide una entrevista rápida.",
             question: "¿Qué acciones completan correctamente el protocolo post-incidente de Solintegra?",
             options: [
@@ -2210,20 +2210,20 @@
       doc.setTextColor(255, 255, 255);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(15);
-      doc.text("SOLINTEGRA DEL GOLFO DE MÉXICO (SIGM)", 105, 26, { align: "center" });
+      doc.text("SOLINTEGRA DEL GOLFO DE MÉXICO", 105, 26, { align: "center" });
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
       doc.setTextColor(203, 213, 225);
-      doc.text("DEPARTAMENTO DE SEGURIDAD, SALUD Y MEDIO AMBIENTE (SMA)", 105, 34, { align: "center" });
+      doc.text("DEPARTAMENTO DE SEGURIDAD Y MEDIO AMBIENTE (SMA)", 105, 34, { align: "center" });
       doc.setFontSize(9);
       doc.setTextColor(254, 243, 199);
-      doc.text("PROTOCOLO CÓDIGO CAFÉ  |  REGISTRO SIGM-SMA-SIM-03", 105, 42, { align: "center" });
+      doc.text("PROTOCOLO CÓDIGO CAFÉ  |  ROBO CON VIOLENCIA - CONFLICTO SOCIAL", 105, 42, { align: "center" });
 
       // Título principal
       doc.setTextColor(15, 23, 42);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(20);
-      doc.text("CONSTANCIA DE CAPACITACIÓN", 105, 68, { align: "center" });
+      doc.text("CONSTANCIA DE PARTICIPACIÓN", 105, 68, { align: "center" });
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(11.5);
@@ -2248,7 +2248,7 @@
       doc.setFont("helvetica", "bold");
       doc.setFontSize(13.5);
       doc.setTextColor(120, 53, 15);
-      doc.text("ROBO CON VIOLENCIA Y CONFLICTO ARMADO (CÓDIGO CAFÉ)", 105, 124, { align: "center" });
+      doc.text("ROBO CON VIOLENCIA Y CONFLICTO SOCIAL (CÓDIGO CAFÉ)", 105, 124, { align: "center" });
 
       doc.setFont("helvetica", "bold");
       doc.setFontSize(11);
