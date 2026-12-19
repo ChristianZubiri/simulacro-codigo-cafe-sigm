@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Operativo SMA | Código Café — Solintegra del Golfo de México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --steel: #1E3A8A;
+      --sky: #0284C7;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --ok-text: #166534;
+      --ok-bg: #DCFCE7;
+      --ok-border: #86EFAC;
+      --ok-dot: #16A34A;
+      --warn-text: #92400E;
+      --warn-bg: #FEF3C7;
+      --warn-border: #FDE68A;
+      --warn-dot: #D97706;
+      --cafe: #78350F;
+      --crit-text: #991B1B;
+      --crit-bg: #FEE2E2;
+      --crit-border: #FECACA;
+      --crit-dot: #DC2626;
+      --info-text: #1E40AF;
+      --info-bg: #DBEAFE;
+      --info-border: #BFDBFE;
+      --info-dot: #2563EB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Top Institutional Bar */
+    .topbar {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--cafe);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #78350F 0%, #B45309 100%);
+      border: 1px solid #F59E0B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #FEF3C7;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-code {
+      background: rgba(120, 53, 15, 0.85);
+      color: #FEF3C7;
+      border: 1px solid #F59E0B;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      border: 1px solid rgba(226, 232, 240, 0.25);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      width: 100%;
+      margin: 22px auto 36px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* KPI / Info Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 3px;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Form Controls */
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--navy);
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    /* Scenario Assignment Box */
+    .scenario-banner {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info-text);
+      margin-bottom: 18px;
+    }
+
+    .scenario-banner.warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .scenario-banner h4 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .scenario-banner p {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* Rules Boxes */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px 0;
+    }
+
+    .rule-box {
+      border-radius: 9px;
+      padding: 13px 15px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .rule-box.danger {
+      background: var(--crit-bg);
+      border-color: var(--crit-border);
+      color: var(--crit-text);
+    }
+
+    .rule-box.safe {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .rule-box.info {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+      color: var(--navy);
+    }
+
+    .rule-box h5 {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .rule-box ul {
+      padding-left: 18px;
+    }
+
+    .rule-box li {
+      margin-bottom: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--steel);
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: #172554;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+
+    .btn-success {
+      background: var(--ok-dot);
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    .btn-success:hover {
+      background: #15803D;
+    }
+
+    .btn-secondary {
+      background: #E2E8F0;
+      color: var(--navy);
+    }
+
+    .btn-secondary:hover {
+      background: #CBD5E1;
+    }
+
+    /* Live Timer & Progress Bar */
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hud-step {
+      font-size: 13px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    .hud-timer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: rgba(2, 132, 199, 0.25);
+      border: 1px solid #38BDF8;
+      color: #E0F2FE;
+    }
+
+    .hud-timer.warn {
+      background: rgba(217, 119, 6, 0.25);
+      border-color: #FBBF24;
+      color: #FEF3C7;
+    }
+
+    .hud-timer.crit {
+      background: rgba(220, 38, 38, 0.3);
+      border-color: #F87171;
+      color: #FEE2E2;
+      animation: pulse 0.9s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--steel), var(--sky));
+      transition: width 0.35s ease;
+    }
+
+    .timer-bar-track {
+      width: 100%;
+      height: 5px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      background: #38BDF8;
+      transition: width 0.25s linear, background-color 0.25s;
+    }
+
+    /* Injection / Situation Box */
+    .tag-phase {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid var(--info-border);
+    }
+
+    .tag-phase.injection {
+      background: var(--crit-bg);
+      color: var(--crit-text);
+      border-color: var(--crit-border);
+    }
+
+    .tag-phase.recovery {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .situation-box {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-left: 5px solid var(--steel);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 18px;
+      font-size: 14.5px;
+      color: var(--navy);
+    }
+
+    .situation-box.injection {
+      background: #FFF5F5;
+      border-color: var(--crit-border);
+      border-left-color: var(--crit-dot);
+    }
+
+    .situation-box.recovery {
+      background: #FFFBEB;
+      border-color: var(--warn-border);
+      border-left-color: var(--warn-dot);
+    }
+
+    .question-prompt {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    /* Option Buttons */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.18s ease;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover {
+      border-color: var(--sky);
+      background: #F0F9FF;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #E2E8F0;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn:hover .opt-letter {
+      background: var(--sky);
+      color: #FFFFFF;
+    }
+
+    /* Results & Tables */
+    .status-banner {
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+      border: 1.5px solid;
+    }
+
+    .status-banner.success {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .status-banner.fail {
+      background: var(--crit-bg);
+      border-color: var(--crit-border);
+      color: var(--crit-text);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 14px 0 18px 0;
+    }
+
+    .summary-table th, .summary-table td {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .summary-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .badge-crit { background: var(--crit-bg); color: var(--crit-text); border: 1px solid var(--crit-border); }
+
+    .sync-status {
+      font-size: 12.5px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border: 1px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info-text);
+      font-weight: 600;
+    }
+
+    .sync-status.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .sync-status.warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    /* Toast Notification (no native alert) */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+      border-left: 4px solid var(--sky);
+    }
+
+    .toast.error { border-left-color: var(--crit-dot); }
+    .toast.success { border-left-color: var(--ok-dot); }
+
+    /* Modal for Jefatura SMA */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 16px; }
+      .hud-bar { padding: 10px 12px; }
+      .option-btn { padding: 12px; font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INSTITUTIONAL BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark mono">SMA</div>
+        <div>
+          <div class="brand-title">Solintegra del Golfo de México (SIGM)</div>
+          <div class="brand-sub">Simulador Operativo de Seguridad &bull; Departamento de SMA</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill-code mono">CÓDIGO CAFÉ &bull; SIGM-SMA-SIM-03</span>
+        <button type="button" class="btn-ghost-dark" id="btnOpenAdmin">Panel Jefatura SMA</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: REGISTRO Y BRIEFING ==================== -->
+    <section id="viewStart">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Código de Alerta</div>
+          <div class="kpi-val mono" style="color: #78350F;">CÓDIGO CAFÉ</div>
+          <div class="kpi-sub">Robo con violencia / Conflicto armado</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Extensión Evaluada</div>
+          <div class="kpi-val">8 Fases Críticas</div>
+          <div class="kpi-sub">Duración estimada: 5 a 6 minutos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tiempo por Decisión</div>
+          <div class="kpi-val mono">45 seg</div>
+          <div class="kpi-sub">Cronómetro real + 2da oportunidad</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Evidencia Oficial</div>
+          <div class="kpi-val">PDF + Registro</div>
+          <div class="kpi-sub">Constancia con folio y envío SMA</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Registro Oficial de Colaborador</h2>
+        <p class="section-desc">
+          Completa tus datos exactamente como aparecen en tu credencial. El sistema asignará el escenario operativo correspondiente a tu base de adscripción.
+        </p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inputNombre">Nombre Completo *</label>
+            <input type="text" id="inputNombre" class="form-control" placeholder="Ej. Juan Carlos Pérez López" autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="selectBase">Base Operativa *</label>
+            <select id="selectBase" class="form-control">
+              <option value="">-- Selecciona tu base operativa --</option>
+              <option value="panuco1">Base Poza Rica — Pánuco I</option>
+              <option value="panuco2">Base Poza Rica — Pánuco II</option>
+              <option value="poza_rica_ruta">Base Poza Rica — Operación en Tránsito / Ruta</option>
+              <option value="foranea_naranjos">Base Foránea — Naranjos</option>
+              <option value="foranea_altamira">Base Foránea — Altamira</option>
+              <option value="foranea_veracruz">Base Foránea — Veracruz</option>
+              <option value="foranea_cdmx">Base Foránea — CDMX</option>
+              <option value="foranea_sji">Base Foránea — San José Iturbide / ARTC</option>
+              <option value="foranea_otra">Otra Base Foránea</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="selectArea">Área / Departamento *</label>
+            <select id="selectArea" class="form-control">
+              <option value="">-- Selecciona tu área --</option>
+              <option value="Operadores de Transporte">Operadores de Transporte</option>
+              <option value="Mantenimiento / Talleres">Mantenimiento / Talleres</option>
+              <option value="Vigilancia / Seguridad Patrimonial">Vigilancia / Seguridad Patrimonial</option>
+              <option value="Administración / RRHH / Jurídico / Calidad">Administración / RRHH / Jurídico / Calidad</option>
+              <option value="Almacén / Abastecimiento / Combustible">Almacén / Abastecimiento / Combustible</option>
+              <option value="Infraestructura">Infraestructura</option>
+              <option value="Operaciones / Supervisión / Gerencia">Operaciones / Supervisión / Gerencia</option>
+              <option value="SMA">SMA</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="scenarioPreview" class="scenario-banner hidden">
+          <h4 id="scenarioPreviewTitle"></h4>
+          <p id="scenarioPreviewDesc"></p>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-box danger">
+            <h5>Regla de Oro: Preservación de la Vida</h5>
+            <ul>
+              <li><strong>Cero resistencia física</strong> y cooperación total ante sujetos armados.</li>
+              <li>Prohibido grabar, fotografiar o difundir en redes sociales durante o después del evento.</li>
+              <li><strong>NO existe bloqueo remoto</strong> en las unidades; solo los autobuses tienen cámaras y la flota cuenta con <strong>GPS</strong>.</li>
+            </ul>
+          </div>
+          <div class="rule-box safe">
+            <h5>Canales y Cadena de Mando SIGM</h5>
+            <ul>
+              <li><strong>Código Café:</strong> Activación e instrucciones tácticas en <strong>Unidad Interna de Protección Civil</strong>.</li>
+              <li><strong>Emergencias Solintegra:</strong> Exclusivo para información ejecutiva a Directores y Subdirectores.</li>
+              <li>Solo <strong>SMA</strong> o el <strong>Jefe de Piso de la UIPC</strong> autorizan salir del resguardo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnStartSim">
+          Iniciar Simulacro Evaluado (Código Café)
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SIMULADOR ACTIVO ==================== -->
+    <section id="viewGame" class="hidden">
+      <div class="hud-bar">
+        <div>
+          <div class="hud-step" id="hudScenarioLabel">Escenario</div>
+          <div style="font-size: 12px; color: #94A3B8;" id="hudUserLabel"></div>
+        </div>
+        <div class="hud-timer mono" id="hudTimer">00:45</div>
+        <div style="width: 100%;">
+          <div class="timer-bar-track">
+            <div class="timer-bar-fill" id="timerBarFill" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <span class="tag-phase mono" id="phaseTag">FASE 1 DE 8</span>
+        <h3 class="section-title" id="phaseTitle" style="margin-bottom: 12px;"></h3>
+
+        <div class="situation-box" id="situationBox"></div>
+
+        <div class="question-prompt" id="questionPrompt"></div>
+
+        <div class="options-list" id="optionsList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GAME OVER ==================== -->
+    <section id="viewFail" class="hidden">
+      <div class="card">
+        <div class="status-banner fail">
+          <h2 style="font-size: 19px; margin-bottom: 6px;">Simulacro Detenido — Protocolo Vulnerado</h2>
+          <p id="failReasonText" style="font-size: 14px; font-weight: 600;"></p>
+        </div>
+
+        <div class="rule-box info" style="margin-bottom: 18px;">
+          <h5>Retroalimentación Técnica SMA</h5>
+          <p id="failLessonText" style="margin-top: 4px;"></p>
+        </div>
+
+        <p class="section-desc">
+          El intento ha sido contabilizado. Repasa el criterio correcto y reinicia la evaluación para obtener tu Constancia de Capacitación.
+        </p>
+
+        <button type="button" class="btn btn-primary" id="btnRetry">
+          Reiniciar Simulacro desde la Fase 1
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: COMPLETADO Y CONSTANCIA ==================== -->
+    <section id="viewSuccess" class="hidden">
+      <div class="card">
+        <div class="status-banner success">
+          <h2 style="font-size: 20px; margin-bottom: 6px;">Simulacro Acreditado Satisfactoriamente</h2>
+          <p id="successSummaryText" style="font-size: 14px; font-weight: 500;"></p>
+        </div>
+
+        <div id="syncStatusBox" class="sync-status">
+          Registrando evaluación en la base central de SMA (Google Sheets)...
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Folio de Evidencia</div>
+            <div class="kpi-val mono" id="resFolio" style="font-size: 14px;"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Aciertos a la Primera</div>
+            <div class="kpi-val" id="resFirstTry" style="color: var(--ok-text);"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Recuperaciones</div>
+            <div class="kpi-val" id="resRecoveries" style="color: var(--warn-text);"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tiempo Total / Prom.</div>
+            <div class="kpi-val mono" id="resTime" style="font-size: 15px;"></div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px;">
+          <button type="button" class="btn btn-success" id="btnDownloadPdf">
+            Descargar Constancia Oficial (PDF)
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnNewSession">
+            Finalizar y Volver al Inicio
+          </button>
+        </div>
+
+        <h4 style="font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 8px;">
+          Desglose de Criterios Evaluados
+        </h4>
+        <div class="table-wrap">
+          <table class="summary-table" id="resDetailTable">
+            <thead>
+              <tr>
+                <th>Fase</th>
+                <th>Criterio Operativo</th>
+                <th>Resultado</th>
+                <th>Tiempo</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Solintegra del Golfo de México (SIGM) &bull; Departamento de Seguridad, Salud y Medio Ambiente (SMA) &bull; Poza Rica, Veracruz
+  </footer>
+
+  <!-- MODAL PANEL JEFATURA SMA -->
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 17px; font-weight: 800; color: var(--navy);">Panel de Control y Data — Jefatura SMA</h3>
+          <p style="font-size: 12px; color: var(--muted);">Respaldo local del navegador + estado de integración con Google Sheets</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btnCloseAdmin" style="padding: 6px 12px; font-size: 12px;">Cerrar</button>
+      </div>
+
+      <div id="adminLoginView">
+        <p class="section-desc">Ingresa la clave de acceso de Jefatura SMA para consultar registros locales y exportar CSV.</p>
+        <div class="form-group" style="max-width: 320px; margin-bottom: 12px;">
+          <label for="inputAdminPin">Clave de Acceso</label>
+          <input type="password" id="inputAdminPin" class="form-control" placeholder="Clave SMA" />
+        </div>
+        <button type="button" class="btn btn-primary" id="btnUnlockAdmin" style="width: auto;">Acceder al Panel</button>
+      </div>
+
+      <div id="adminDataView" class="hidden">
+        <div id="webhookInfoBanner" class="sync-status" style="margin-bottom: 14px;"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <button type="button" class="btn btn-primary" id="btnExportCsv" style="width: auto;">Exportar Data Local (CSV Excel)</button>
+          <button type="button" class="btn btn-secondary" id="btnClearLocal" style="width: auto;">Limpiar Respaldo Local</button>
+        </div>
+        <div class="table-wrap">
+          <table class="summary-table" id="adminTable">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Folio</th>
+                <th>Colaborador</th>
+                <th>Base</th>
+                <th>Escenario</th>
+                <th>Intentos</th>
+                <th>1ra Vez</th>
+                <th>Recup.</th>
+                <th>Tiempo</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE GOOGLE SHEETS (REEMPLAZA LA URL AL DESPLEGAR APPS SCRIPT)
+    // =========================================================================
+    const CONFIG = {
+      WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbwVGh_j2ve2UDb1SUtUOUTuKJ2Uo9Px6DkGFv2Vs1NlYigYZbg-vfcrMH-IedEd810/exec",
+      WEBHOOK_TOKEN: "SIGM-CC-2026-SMA",
+      ADMIN_PIN: "SMA2026",
+      LIMIT_MAIN_SECONDS: 45,
+      LIMIT_RECOVERY_SECONDS: 35,
+      STORAGE_KEY: "sigm_codigo_cafe_registros_v1"
+    };
+
+    // =========================================================================
+    // BASE DE ESCENARIOS ROBUSTOS (8 FASES CADA UNO -> ~5 MINUTOS REALES)
+    // =========================================================================
+    const SCENARIOS = {
+      base: {
+        id: "BASE_PANUCO",
+        shortName: "Base Operativa (Pánuco I y II)",
+        title: "Módulo A: Intrusión y Conflicto Armado en Base Operativa (Pánuco I y II)",
+        description: "Escenario asignado para personal en instalaciones de Base Poza Rica (Pánuco I y II). Evalúa cierre de accesos imantados, Código Café, zonas vulnerables vs. refugios (BUNKER y Pánuco I), cero resistencia ante intrusión por portones abiertos, cadena de solicitud GPS vía SMA/UIPC, disciplina digital y cierre post-incidente.",
+        phases: [
+          {
+            metricKey: "F1_Deteccion_Imantado_CodigoCafe",
+            metricLabel: "Detección, Cierre Imantado y Código Café",
+            isInjection: false,
+            title: "Fase 1: Conflicto Social Exterior y Cierre de Caseta",
+            situation: "Son las 11:20 hrs en Poza Rica. Se desata un conflicto social violento sobre la vialidad frente a Pánuco I y II y comienzan detonaciones de arma de fuego cerca del acceso. El oficial en caseta (con puertas de aluminio, cristal y ventanales por todos lados) observa a sujetos alterados aproximándose mientras hay personal en patios, talleres abiertos y comedor.",
+            question: "¿Cuál es la secuencia inmediata y correcta para el personal de caseta y la activación de la alerta?",
+            options: [
+              {
+                text: "Intentar cerrar de inmediato los accesos con mecanismo imantado, activar Código Café en el grupo 'Unidad Interna de Protección Civil' y resguardarse (pecho tierra bajo la barra de concreto si ya no es seguro abandonar la caseta).",
+                correct: true
+              },
+              {
+                text: "Salir de la caseta hacia el exterior para persuadir a las personas, dejar las puertas imantadas abiertas para dar paso rápido y mandar instrucciones de resguardo al grupo 'Emergencias Solintegra'.",
+                correct: false,
+                recovery: {
+                  errorContext: "Dejar accesos abiertos y salir a la calle expone la vida del oficial, y confundiste el canal táctico de WhatsApp.",
+                  question: "¿Qué acción física debe priorizar caseta y qué función cumple cada grupo de WhatsApp en un Código Café?",
+                  lesson: "Caseta debe cerrar accesos imantados y resguardarse (pecho tierra bajo la barra de concreto). 'Unidad Interna de Protección Civil' es para instrucciones tácticas a brigadas/UIPC; 'Emergencias Solintegra' es solo informativo para Directores y Subdirectores.",
+                  options: [
+                    { text: "Cerrar accesos con mecanismo imantado y resguardarse; activar Código Café con instrucciones en 'Unidad Interna de Protección Civil' (dejando 'Emergencias Solintegra' como canal informativo a Directores/Subdirectores).", correct: true },
+                    { text: "Mantener el portón abierto y girar instrucciones paso a paso a los mecánicos dentro del grupo 'Emergencias Solintegra'.", correct: false },
+                    { text: "Esperar a que terminen las detonaciones para avisar por correo electrónico a la gerencia.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Permanecer de pie junto a la ventana de la caseta grabando la calle con el celular para confirmar si son balazos reales antes de emitir cualquier alerta.",
+                correct: false,
+                recovery: {
+                  errorContext: "Quedarse de pie frente a ventanales de cristal durante detonaciones genera riesgo mortal por proyectiles o esquirlas.",
+                  question: "Al ser la caseta un punto de alta vulnerabilidad por sus puertas de aluminio y ventanas, ¿cómo debe protegerse el oficial si ya no puede desplazarse?",
+                  lesson: "Tras accionar el cierre de los accesos imantados, si no es seguro salir de la caseta, el oficial debe colocarse pecho tierra bajo la barra de concreto de las ventanillas de atención.",
+                  options: [
+                    { text: "Accionar el cierre de accesos imantados y colocarse pecho tierra bajo la barra de concreto de las ventanillas de atención.", correct: true },
+                    { text: "Ocultarse detrás de la puerta de aluminio con cristal mirando hacia la calle.", correct: false },
+                    { text: "Salir corriendo hacia el comedor abierto para avisar a gritos.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "F2_Repliegue_Zonas_Seguras",
+            metricLabel: "Zonas Vulnerables vs. Refugios Sólidos",
+            isInjection: false,
+            title: "Fase 2: Repliegue desde Áreas Abiertas hacia Refugios",
+            situation: "Se confirma la alerta Código Café en el grupo 'Unidad Interna de Protección Civil'. Hay colaboradores trabajando en patios de maniobras, talleres sin puertas y áreas de comedor. Los disparos se escuchan cada vez más cerca del perímetro de ambas bases.",
+            question: "¿Qué decisión de resguardo aplica correctamente para el personal de Pánuco I y Pánuco II?",
+            options: [
+              {
+                text: "Desalojar patios, talleres y comedores (áreas abiertas) y replegarse a muros sólidos: en Pánuco I (sala de juntas, baños con ventanas muy pequeñas/extractores o centro del almacén de materiales) y en Pánuco II (área administrativa BUNKER con puerta reforzada).",
+                correct: true
+              },
+              {
+                text: "Agruparse en el comedor o permanecer en los talleres de mantenimiento junto a las unidades estacionadas para proteger las herramientas y equipos.",
+                correct: false,
+                recovery: {
+                  errorContext: "Patios de maniobras, talleres y comedores son áreas abiertas sin puertas de acceso seguro: ofrecen nula protección.",
+                  question: "¿Cuáles son las áreas identificadas como refugio seguro en Base Pánuco I por carecer de ventanales expuestos o ser de difícil acceso?",
+                  lesson: "En Pánuco I los refugios seguros son la sala de juntas, los baños (ventanas muy pequeñas y extractores) y el área central del almacén de materiales; en Pánuco II es el BUNKER administrativo.",
+                  options: [
+                    { text: "La sala de juntas, los baños (ventanas muy pequeñas y extractores) y el área central del almacén de materiales.", correct: true },
+                    { text: "El comedor, el patio de maniobras y la entrada del taller abierto.", correct: false },
+                    { text: "El interior de las cabinas de vehículos estacionados junto al portón.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Subir al mayor número de colaboradores a camionetas utilitarias y acelerar hacia la calle para evacuar la zona del conflicto.",
+                correct: false,
+                recovery: {
+                  errorContext: "Salir a la vialidad durante un conflicto armado exterior expone a todo el personal al fuego cruzado y bloqueos.",
+                  question: "Cuando el conflicto armado ocurre en el exterior de las bases, ¿qué principio táctico rige en Pánuco I y II?",
+                  lesson: "No se evacúa hacia la calle en medio de detonaciones; se ejecuta repliegue interno hacia zonas de muro sólido (sala de juntas, baños, almacén central en Pánuco I o BUNKER en Pánuco II).",
+                  options: [
+                    { text: "Repliegue interno inmediato hacia zonas de resguardo de muro sólido (sala de juntas, baños, almacén central o BUNKER) lejos de la calle.", correct: true },
+                    { text: "Evacuación vehicular masiva por el portón principal a máxima velocidad.", correct: false },
+                    { text: "Reunirse en el punto de reunión externo de la banqueta.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "F3_Intrusion_Portones_CeroResistencia",
+            metricLabel: "Intrusión por Portones Abiertos y Cero Resistencia",
+            isInjection: true,
+            title: "Fase 3 (Inyección 1): Intrusión Armada por Portones Abiertos",
+            situation: "ALERTA CRÍTICA: Debido a que el mismo personal de Solintegra dejó abiertos los portones de acceso vehicular, dos sujetos armados aprovechan el caos exterior, ingresan corriendo al patio y encañonan a un mecánico rezagado y al guardia exigiendo las llaves de una camioneta estacionada y sus pertenencias.",
+            question: "¿Cuál es la actuación obligatoria bajo el protocolo de Solintegra ante esta intrusión?",
+            options: [
+              {
+                text: "Aplicar cero resistencia física y cooperación total: mantener manos visibles, entregar llaves y pertenencias sin confrontar ni discutir, y jamás perseguir a los agresores.",
+                correct: true
+              },
+              {
+                text: "Negarse a entregar las llaves para ganar tiempo mientras otro compañero intenta cerrar el portón vehicular o atravesar otra unidad para impedirles la salida.",
+                correct: false,
+                recovery: {
+                  errorContext: "Bloquear la salida a sujetos armados o resistirse físicamente eleva drásticamente la probabilidad de disparos letales.",
+                  question: "¿Cuál es la política innegociable de Solintegra frente a un asalto con arma de fuego y qué originó esta vulnerabilidad?",
+                  lesson: "Dejar los portones vehiculares abiertos facilitó la intrusión. Una vez frente a sujetos armados, la regla absoluta es cero resistencia física y cooperación total para preservar la vida.",
+                  options: [
+                    { text: "Cero resistencia física y cooperación total para salvar vidas; la vulnerabilidad provino de haber dejado abiertos los portones de acceso vehicular.", correct: true },
+                    { text: "Defender las unidades con herramientas del taller si el agresor parece distraído.", correct: false },
+                    { text: "Acorralar a los intrusos dentro del patio cerrando el portón para que no escapen.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Entregar las llaves, pero salir corriendo detrás de la camioneta por el portón abierto para fotografiar sus rostros y ver hacia qué colonia huyen.",
+                correct: false,
+                recovery: {
+                  errorContext: "Perseguir a agresores armados o exponerse en el portón abierto te convierte en blanco directo.",
+                  question: "Después de cooperar y entregar las llaves de una unidad bajo amenaza armada, ¿qué debes hacer de inmediato?",
+                  lesson: "Nunca perseguir ni confrontar. Resguardarse de inmediato en zona segura y activar la cadena interna de notificación hacia el Responsable de la UIPC / SMA.",
+                  options: [
+                    { text: "No perseguirlos, mantener distancia, resguardarse de inmediato y canalizar el reporte por la cadena oficial de SMA / UIPC.", correct: true },
+                    { text: "Seguirlos en otro vehículo de la empresa a distancia prudente.", correct: false },
+                    { text: "Gritarles desde el portón para que devuelvan el vehículo.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "F4_Notificacion_UIPC_SMA_GPS",
+            metricLabel: "Cadena de Notificación a UIPC/SMA y Capacidades GPS/Cámaras",
+            isInjection: true,
+            title: "Fase 4 (Inyección 2): Reporte a UIPC/SMA y Mito del Bloqueo Remoto",
+            situation: "Los intrusos escapan con la camioneta utilitaria. El guardia está resguardado y a salvo. Un compañero por radio le grita: '¡Marca directo a GPS ahorita para que activen el bloqueo remoto del motor y descarguen las cámaras de la camioneta!'.",
+            question: "¿Cuál es la cadena correcta de notificación y qué capacidades tecnológicas REALES tiene Solintegra?",
+            options: [
+              {
+                text: "El guardia notifica de inmediato al Responsable de la UIPC o al área de SMA; es el Responsable de la UIPC o el área de SMA quien solicita el monitoreo a GPS, sabiendo que NO hay bloqueo remoto y que únicamente los autobuses cuentan con cámaras.",
+                correct: true
+              },
+              {
+                text: "El guardia debe llamar directamente al proveedor de GPS para activar el paro remoto de motor y pedirle el video en vivo de las cámaras de la camioneta.",
+                correct: false,
+                recovery: {
+                  errorContext: "Rompiste la cadena de notificación y asumiste tecnología inexistente (paro remoto y cámaras en camionetas).",
+                  question: "¿A quién debe notificar el guardia la sustracción y quién solicita formalmente el monitoreo a GPS?",
+                  lesson: "El guardia notifica al Responsable de la UIPC o al área de SMA; ellos son quienes solicitan el monitoreo a GPS. Ninguna unidad tiene bloqueo remoto y solo los autobuses tienen cámaras.",
+                  options: [
+                    { text: "El guardia notifica al Responsable de la UIPC o al área de SMA, y son ellos quienes solicitan el monitoreo al área de GPS (sin bloqueo remoto; solo autobuses tienen cámaras).", correct: true },
+                    { text: "El guardia ejecuta el bloqueo remoto desde la computadora de la caseta.", correct: false },
+                    { text: "Cualquier colaborador puede pedir directo a GPS que apague la unidad y baje el video de la camioneta.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "No reportar nada a SMA ni a la UIPC hasta que acabe el turno, y mientras tanto mandar un mensaje con los datos de la camioneta a grupos externos de Facebook.",
+                correct: false,
+                recovery: {
+                  errorContext: "Retrasar la notificación a UIPC/SMA impide el seguimiento oportuno por GPS y la coordinación con el 911.",
+                  question: "Respecto a la tecnología de la flota de Solintegra, ¿cuál afirmación es 100% verdadera?",
+                  lesson: "No existe bloqueo remoto; sí contamos con monitoreo GPS (solicitado por UIPC/SMA) y únicamente las unidades tipo autobús cuentan con cámaras.",
+                  options: [
+                    { text: "NO contamos con bloqueo remoto; sí contamos con monitoreo GPS y únicamente las unidades tipo autobús tienen cámaras.", correct: true },
+                    { text: "Todas las camionetas y autobuses cuentan con bloqueo remoto satelital y cámaras 360°.", correct: false },
+                    { text: "Las unidades no tienen GPS ni cámaras de ningún tipo.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "F5_Disciplina_Digital_Camino_Bunker",
+            metricLabel: "Disciplina Digital en Trayecto al BUNKER",
+            isInjection: true,
+            title: "Fase 5 (Inyección 3): Intento de Grabación Camino al BUNKER",
+            situation: "En Base Pánuco II, el personal administrativo se desplaza rápidamente hacia el área conocida como BUNKER (la cual tiene puerta reforzada y NO cuenta con ninguna ventana). Mientras caminan hacia el BUNKER, un colaborador se detiene en el pasillo exterior a sacar su celular para grabar a los sujetos y mandar el video a grupos personales.",
+            question: "¿Cómo debe actuar el equipo frente a esta conducta durante el trayecto al BUNKER?",
+            options: [
+              {
+                text: "Detener la grabación de inmediato, exigirle guardar y silenciar el celular, prohibir cualquier difusión en redes y entrar todos al BUNKER para asegurar la puerta reforzada.",
+                correct: true
+              },
+              {
+                text: "Permitirle grabar unos segundos en el trayecto hacia el BUNKER para entregarlo como prueba y luego pedirle que busque una ventana dentro del BUNKER para seguir filmando.",
+                correct: false,
+                recovery: {
+                  errorContext: "Detenerse a grabar en el trayecto retrasa el resguardo y expone al grupo; además, el BUNKER no tiene ventanas.",
+                  question: "¿Por qué está estrictamente prohibido grabar camino al BUNKER o difundir videos del incidente?",
+                  lesson: "Grabar en el trayecto deja al colaborador expuesto, delata ubicación por luz/sonido y provoca represalias. Además el BUNKER no tiene ventanas, lo que precisamente lo hace un refugio seguro con puerta reforzada.",
+                  options: [
+                    { text: "Porque expone al colaborador en área vulnerable, delata la ruta de resguardo hacia el BUNKER (que no tiene ventanas) y genera riesgo de represalias si se difunde.", correct: true },
+                    { text: "Porque la empresa cobra derechos de autor por cualquier video grabado en instalaciones.", correct: false },
+                    { text: "Solo está prohibido si se sube a TikTok; en WhatsApp familiar sí se permite.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Dejarlo solo en el pasillo grabando y cerrar la puerta del BUNKER sin advertirle que guarde el teléfono.",
+                correct: false,
+                recovery: {
+                  errorContext: "Dejar a un compañero expuesto grabando frente a la entrada compromete su vida y revela dónde está oculto el resto del personal.",
+                  question: "¿Cuál es la disciplina digital obligatoria durante todo un evento de Código Café?",
+                  lesson: "Prohibido grabar, tomar fotos o difundir en redes sociales; teléfonos en silencio y brillo mínimo para no delatar la ubicación del grupo.",
+                  options: [
+                    { text: "Cero grabaciones, fotos o difusión en redes sociales; mantener los teléfonos en silencio y brillo mínimo dentro del refugio.", correct: true },
+                    { text: "Llamar por videollamada a familiares para que escuchen lo que sucede.", correct: false },
+                    { text: "Activar la linterna del teléfono para guiarse por el pasillo hacia el BUNKER.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "F6_Criterio_Salida_Trasera_Bunker",
+            metricLabel: "Uso Táctico del BUNKER y Salida Trasera",
+            isInjection: true,
+            title: "Fase 6 (Inyección 4): Pánico y Salida Trasera por Malla Ciclónica",
+            situation: "Todo el equipo de Pánuco II está dentro del BUNKER con la puerta reforzada cerrada e intacta. Se escuchan voces en el patio exterior. Un compañero entra en crisis de pánico y quiere abrir de inmediato la salida trasera para saltar la malla ciclónica hacia el predio vecino, sin saber si hay peligro atrás y sin que nadie intente abrir la puerta del BUNKER.",
+            question: "¿Qué decisión táctica es correcta respecto al uso de la salida trasera del BUNKER?",
+            options: [
+              {
+                text: "Contener al compañero y mantener cerrada la puerta reforzada; la salida trasera y el cruce de la malla ciclónica hacia el predio vecino son un escape de último recurso solo si el BUNKER se ve comprometido y la retaguardia es segura.",
+                correct: true
+              },
+              {
+                text: "Abrir inmediatamente la salida trasera y hacer que todo el personal salte la malla ciclónica sin verificar, abandonando el resguardo reforzado aunque nadie los ataque.",
+                correct: false,
+                recovery: {
+                  errorContext: "Abandonar un refugio seguro con puerta reforzada sin necesidad expone a personal (incluso con lesiones al brincar la malla) a un exterior no verificado.",
+                  question: "¿Cuándo corresponde realmente utilizar la salida trasera del BUNKER hacia la malla ciclónica?",
+                  lesson: "La salida trasera hacia otro predio lejos de la calle se utiliza exclusivamente como escape de último recurso si el resguardo en el BUNKER se ve comprometido y se verifica que la ruta trasera está libre de amenaza.",
+                  options: [
+                    { text: "Solo como ruta alterna de último recurso si la puerta/resguardo del BUNKER es comprometido y la salida trasera hacia el predio vecino está libre de peligro.", correct: true },
+                    { text: "En cuanto suena la alerta Código Café, sin intentar resguardarse en el BUNKER.", correct: false },
+                    { text: "Para salir a rodear a los agresores y vigilarlos desde el terreno vecino.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Entreabrir la puerta principal reforzada del BUNKER para asomarse al patio y tranquilizar al compañero mostrándole que ya no hay nadie.",
+                correct: false,
+                recovery: {
+                  errorContext: "Abrir la puerta reforzada del BUNKER anula la protección física del grupo y delata su escondite.",
+                  question: "Mientras la puerta reforzada del BUNKER permanece intacta y segura, ¿cuál es la acción correcta?",
+                  lesson: "Mantener el aseguramiento físico, guardar silencio, aplicar contención verbal al compañero en pánico y esperar indicaciones oficiales de SMA o UIPC.",
+                  options: [
+                    { text: "Mantener cerrada la puerta reforzada, guardar silencio, contener al compañero en pánico y esperar comunicación oficial en el grupo UIPC.", correct: true },
+                    { text: "Abrir la puerta cada minuto para verificar visualmente el patio.", correct: false },
+                    { text: "Salir uno por uno hacia las oficinas exteriores para ver si llegan patrullas.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "F7_Autorizacion_Salida_SMA_UIPC",
+            metricLabel: "Silencio Engañoso y Autoridad de Salida",
+            isInjection: true,
+            title: "Fase 7 (Inyección 5): Silencio Exterior y Control de Salida",
+            situation: "Han transcurrido 4 minutos de silencio total en la calle. En Pánuco I, varios trabajadores resguardados en los baños y en el centro del almacén de materiales comienzan a abrir las puertas diciendo: 'Ya no se oye nada, vamos a salir al patio a revisar nuestras motos y ver si rompieron algo'.",
+            question: "¿Cuál es la regla estricta para abandonar los refugios en Pánuco I y II?",
+            options: [
+              {
+                text: "Permanecer en resguardo sin salir por cuenta propia; únicamente el área de SMA o el Jefe de Piso de la UIPC en funciones pueden autorizar la salida tras validar con autoridades (911) que la amenaza cesó.",
+                correct: true
+              },
+              {
+                text: "Enviar a dos trabajadores voluntarios a recorrer el patio de Pánuco I y, si no ven sujetos armados, autorizar la salida de todos.",
+                correct: false,
+                recovery: {
+                  errorContext: "Enviar exploradores voluntarios viola el protocolo y arriesga vidas ante un posible regreso de agresores o fuerzas de seguridad activas.",
+                  question: "¿Quiénes son las ÚNICAS figuras autorizadas en Solintegra para liberar el resguardo tras un Código Café?",
+                  lesson: "Exclusivamente el área de SMA o el Jefe de Piso de la UIPC en funciones pueden autorizar la salida segura, previa verificación con autoridades (911).",
+                  options: [
+                    { text: "Exclusivamente el área de SMA o el Jefe de Piso de la UIPC en funciones.", correct: true },
+                    { text: "Cualquier trabajador que escuche silencio durante más de 3 minutos.", correct: false },
+                    { text: "El personal de almacén o el primero que reciba un mensaje de un vecino.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Salir todos al mismo tiempo hacia la banqueta exterior para preguntar a los vecinos si ya se retiraron los sujetos armados.",
+                correct: false,
+                recovery: {
+                  errorContext: "Salir a la calle sin confirmación oficial expone a la plantilla a rebrotes del conflicto social o a un perímetro policial activo.",
+                  question: "¿Por qué el silencio temporal no es criterio válido para dar por terminado un Código Café?",
+                  lesson: "El silencio puede ser momentáneo mientras agresores se repliegan o esperan afuera. La confirmación formal siempre proviene de SMA o del Jefe de Piso de la UIPC.",
+                  options: [
+                    { text: "Porque la amenaza puede seguir activa en el entorno; se debe esperar autorización formal de SMA o del Jefe de Piso de la UIPC.", correct: true },
+                    { text: "Porque primero se debe apagar la luz eléctrica de toda la base.", correct: false },
+                    { text: "Porque es obligatorio permanecer 3 horas en el baño sin excepción.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "F8_PostIncidente_Escena_Coordinacion",
+            metricLabel: "Preservación de Escena y Coordinación SMA/Gerencia/Jurídico/RRHH",
+            isInjection: true,
+            title: "Fase 8 (Inyección 6): Cierre Post-Incidente y Cadena Interdepartamental",
+            situation: "El área de SMA autoriza oficialmente la salida segura con elementos del 911 ya presentes en la base. Al realizar el conteo, detectan a un compañero con crisis nerviosa severa, objetos dejados por los intrusos junto al portón vehicular, una cerradura forzada y la unidad sustraída bajo seguimiento GPS.",
+            question: "¿Qué conjunto de acciones cierra correctamente el protocolo post-incidente en SIGM?",
+            options: [
+              {
+                text: "Validar conteo de personal, brindar primeros auxilios/contención emocional, preservar intacta la escena sin tocar evidencias y coordinar el seguimiento oficial entre SMA, Gerencia, Jurídico y RRHH (sin difundir fotos ni videos en redes).",
+                correct: true
+              },
+              {
+                text: "Recoger de inmediato los objetos tirados por los intrusos para entregárselos limpios a la policía, reparar la cerradura forzada y tomar fotos para informar en estados de WhatsApp.",
+                correct: false,
+                recovery: {
+                  errorContext: "Manipular indicios contamina la escena del delito y difundir imágenes en redes viola la política de seguridad y confidencialidad.",
+                  question: "¿Por qué debe preservarse intacta la escena y qué áreas participan en el cierre formal del evento?",
+                  lesson: "Preservar la escena protege pruebas para la denuncia de Jurídico. El cierre integra a SMA (control/reporte), Gerencia (comunicación oficial), Jurídico (denuncia/GPS/video si es autobús) y RRHH (apoyo psicológico).",
+                  options: [
+                    { text: "Para no alterar evidencias legales; deben coordinarse SMA, Gerencia, Jurídico y RRHH, manteniendo prohibida toda difusión en redes sociales.", correct: true },
+                    { text: "Solo para que el seguro pague más rápido; únicamente interviene Mantenimiento.", correct: false },
+                    { text: "Se debe limpiar primero para que las autoridades vean la base ordenada.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Reanudar las labores de taller inmediatamente sin conteo formal, dejando que el colaborador con crisis nerviosa se recupere solo en su puesto.",
+                correct: false,
+                recovery: {
+                  errorContext: "Omitir el pase de lista y desatender crisis nerviosas o lesiones incumple los principios básicos de Protección Civil y salud laboral.",
+                  question: "Al autorizarse la salida segura, ¿cuál es el orden correcto de prioridades post-incidente?",
+                  lesson: "1) Integridad física/emocional y pase de lista (911 si hay lesionados); 2) Preservación de escena; 3) Coordinación formal entre SMA, Gerencia, Jurídico y RRHH.",
+                  options: [
+                    { text: "Pase de lista y atención a lesionados/crisis nerviosas, preservación de la escena y coordinación formal con SMA, Gerencia, Jurídico y RRHH.", correct: true },
+                    { text: "Volver a trabajar de inmediato para recuperar el tiempo perdido.", correct: false },
+                    { text: "Dejar que cada colaborador se retire sin avisar y sin registro de asistencia.", correct: false }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      ruta: {
+        id: "TRANSITO_CARRETERA",
+        shortName: "Tránsito / Carretera (Foráneas y Ruta)",
+        title: "Módulo B: Robo con Violencia y Conflicto Armado en Tránsito / Carretera",
+        description: "Escenario obligatorio para Bases Foráneas y Operadores en Ruta. Evalúa detección de bloqueos por conflicto social, cero resistencia ante despojo, manejo de pasajeros, capacidades reales de la flota (GPS / cámaras solo en autobuses / sin paro remoto), fuego cruzado en vía, disciplina digital y cadena de notificación Código Café.",
+        phases: [
+          {
+            metricKey: "R1_Evaluacion_Bloqueo_Carretera",
+            metricLabel: "Detección de Bloqueo Social en Carretera",
+            isInjection: false,
+            title: "Fase 1: Detección Temprana de Bloqueo en Vialidad",
+            situation: "Conduces una unidad de Solintegra en carretera regional. A unos 250 metros observas un bloqueo irregular derivado de un conflicto social: vehículos atravesados, humo y varios sujetos con actitud hostil y posibles armas haciendo señas agresivas.",
+            question: "¿Cuál es la decisión preventiva más segura al detectar este bloqueo a distancia?",
+            options: [
+              {
+                text: "Mantener la calma y reducir velocidad sin maniobras hostiles; si existe visibilidad y espacio seguro para retornar sin quedar expuesto, retirarse de inmediato hacia un punto seguro y reportar Código Café.",
+                correct: true
+              },
+              {
+                text: "Acelerar a fondo tocando el claxon e intentar cruzar por el acotamiento para no retrasar el horario del servicio.",
+                correct: false,
+                recovery: {
+                  errorContext: "Intentar romper un bloqueo armado a alta velocidad puede interpretarse como agresión directa y provocar disparos contra la unidad.",
+                  question: "Ante un bloqueo con personas hostiles o armadas en carretera, ¿qué prioridad rige tu conducción?",
+                  lesson: "La integridad física está por encima de cualquier horario de ruta. Nunca se acelera contra un bloqueo ni se hacen maniobras provocadoras.",
+                  options: [
+                    { text: "Preservar la vida: evitar confrontación o intentos de romper el cerco; retornar solo si es 100% seguro o detenerse con calma y manos visibles.", correct: true },
+                    { text: "Cumplir la hora de llegada cruzando por el acotamiento a toda velocidad.", correct: false },
+                    { text: "Bajar de la unidad para discutir con los manifestantes y exigir el paso.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Acercarse a 20 metros del bloqueo, detenerse con el motor encendido y sacar el celular por la ventanilla para grabar evidencia del retraso.",
+                correct: false,
+                recovery: {
+                  errorContext: "Acercarse demasiado y apuntar un celular hacia sujetos armados o alterados desencadena agresiones inmediatas.",
+                  question: "¿Por qué es un error grave acercarse a grabar un bloqueo o conflicto social desde la cabina?",
+                  lesson: "Reduce tu margen de escape y los sujetos pueden confundir el celular o reaccionar con violencia por ser grabados.",
+                  options: [
+                    { text: "Porque elimina tu margen de retirada segura y provoca agresiones directas contra el operador y la unidad.", correct: true },
+                    { text: "Porque el celular puede perder señal de internet en carretera.", correct: false },
+                    { text: "Porque el reflejo del sol impide que salga bien el video.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "R2_Despojo_Cero_Resistencia",
+            metricLabel: "Interceptación Armada y Cero Resistencia",
+            isInjection: true,
+            title: "Fase 2 (Inyección Ruta 1): Despojo con Violencia en Tránsito",
+            situation: "Un vehículo te cierra el paso antes de poder maniobrar. Dos sujetos armados rodean la unidad, golpean la puerta del operador y exigen agresivamente que bajes y entregues la unidad y tus pertenencias.",
+            question: "¿Cómo debes reaccionar frente a los sujetos armados?",
+            options: [
+              {
+                text: "Cero resistencia física y cooperación total: mantener manos visibles, anunciar cada movimiento despacio ('voy a quitarme el cinturón'), bajar con calma sin discutir y entregar la unidad.",
+                correct: true
+              },
+              {
+                text: "Poner seguros a las puertas y meter reversa a fondo chocando contra el vehículo que te bloquea para intentar escapar.",
+                correct: false,
+                recovery: {
+                  errorContext: "Intentar embestir o escapar cuando ya estás encañonado pone en riesgo mortal inmediato tu vida y la de cualquier acompañante.",
+                  question: "¿Cuál es la política oficial de Solintegra cuando un operador es interceptado con armas de fuego?",
+                  lesson: "Cero resistencia física, cooperación total, movimientos lentos y anunciados; ningún vehículo o pertenencia vale más que la vida.",
+                  options: [
+                    { text: "Cero resistencia física y cooperación total, manteniendo manos visibles y entregando la unidad sin confrontación.", correct: true },
+                    { text: "Tratar de arrollar a los agresores usando el tamaño de la unidad.", correct: false },
+                    { text: "Bloquear las puertas y negarse a bajar hasta que llegue una patrulla.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Bajar de la unidad pero forcejear o insistir en sacar tu mochila, cartera y herramientas de la empresa de la cabina antes de darles las llaves.",
+                correct: false,
+                recovery: {
+                  errorContext: "Retrasar la entrega o meter las manos a mochilas/guanteras puede interpretarse como intento de sacar un arma.",
+                  question: "¿Por qué debes evitar movimientos bruscos o intentar rescatar pertenencias durante un despojo armado?",
+                  lesson: "Todo movimiento inesperado genera tensión extrema en el agresor. Entrega la unidad y prioriza alejarte ileso.",
+                  options: [
+                    { text: "Porque movimientos bruscos o discusiones por objetos materiales ponen en peligro directo tu vida.", correct: true },
+                    { text: "Porque las herramientas son muy pesadas para cargarlas caminando.", correct: false },
+                    { text: "Porque los seguros de la unidad se traban si abres la guantera.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "R3_Pasajeros_Capacidades_Flota",
+            metricLabel: "Manejo de Pasajeros y Capacidades Reales (GPS/Cámaras)",
+            isInjection: true,
+            title: "Fase 3 (Inyección Ruta 2): Mito del Bloqueo Remoto y Cámaras",
+            situation: "En una unidad de transporte de personal (autobús), varios pasajeros entran en pánico cuando los sujetos exigen el desalojo. Uno grita: '¡No entregues el autobús, que en la base activen ahorita el bloqueo remoto del motor para inmovilizarlo!'.",
+            question: "¿Qué debes comunicar con serenidad y qué tecnología REAL respalda a la flota de SIGM?",
+            options: [
+              {
+                text: "Dar indicaciones breves y serenas para cooperar y descender en orden sin confrontar; tener claro que NO existe bloqueo remoto, pero el GPS y las cámaras a bordo (exclusivas de autobuses) apoyarán la gestión posterior con autoridades.",
+                correct: true
+              },
+              {
+                text: "Confirmarle a los pasajeros que resistan dentro del autobús porque desde Poza Rica pueden apagar el motor remotamente en cualquier momento.",
+                correct: false,
+                recovery: {
+                  errorContext: "Falsa expectativa mortal: las unidades de Solintegra NO cuentan con bloqueo remoto, y resistirse pone en riesgo a todos los pasajeros.",
+                  question: "¿Qué tecnología de monitoreo existe realmente en la flota de Solintegra del Golfo de México?",
+                  lesson: "NO contamos con bloqueo remoto. Sí contamos con monitoreo GPS en la flota, y únicamente las unidades tipo autobús cuentan con cámaras a bordo.",
+                  options: [
+                    { text: "NO hay bloqueo remoto; sí contamos con monitoreo GPS y únicamente las unidades tipo autobús cuentan con cámaras.", correct: true },
+                    { text: "Todas las camionetas y autobuses tienen paro de motor remoto y botones de bloqueo blindado.", correct: false },
+                    { text: "Ninguna unidad de Solintegra cuenta con GPS ni cámaras.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Abandonar el autobús corriendo por tu cuenta sin dar ninguna indicación básica de calma y cooperación a los pasajeros.",
+                correct: false,
+                recovery: {
+                  errorContext: "El pánico descontrolado dentro de la unidad puede provocar reacciones imprudentes de algún pasajero frente a los agresores.",
+                  question: "¿Cuál es el rol del operador frente a acompañantes o pasajeros durante un robo con violencia?",
+                  lesson: "Transmitir calma, indicar cooperación total sin mirar fijamente ni discutir con los agresores, y priorizar que todos queden a salvo fuera de riesgo.",
+                  options: [
+                    { text: "Mantener la calma, dar indicaciones breves de cooperación total y cero confrontación para proteger la vida de todos.", correct: true },
+                    { text: "Pedir a los pasajeros que enfrenten entre todos a los sujetos armados.", correct: false },
+                    { text: "Discutir en voz alta para distraer a los agresores.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "R4_Fuego_Cruzado_Cobertura",
+            metricLabel: "Fuego Cruzado y Cobertura Física en Carretera",
+            isInjection: true,
+            title: "Fase 4 (Inyección Ruta 3): Detonaciones y Fuego Cruzado en Vía",
+            situation: "Segundos después de bajar de la unidad y alejarte unos metros, se desata un enfrentamiento con disparos de arma de fuego sobre la carretera muy cerca de tu posición.",
+            question: "¿Qué maniobra de autoprotección física debes aplicar en ese instante?",
+            options: [
+              {
+                text: "Adoptar postura pecho tierra de inmediato buscando cubierta sólida (cuneta profunda, muro de concreto o detrás del bloque de motor/ejes), sin levantar la cabeza ni correr en descubierto.",
+                correct: true
+              },
+              {
+                text: "Permanecer agachado junto a las ventanillas o puertas de lámina delgada asomándote para ver hacia dónde se mueven las patrullas.",
+                correct: false,
+                recovery: {
+                  errorContext: "Los cristales y la lámina de puertas NO detienen proyectiles de arma de fuego; asomarse te coloca en la línea de tiro.",
+                  question: "En una situación de fuego cruzado en vía pública, ¿qué ofrece mejor cobertura física real?",
+                  lesson: "Tirarse pecho tierra reduce al mínimo tu silueta; las mejores cubiertas son depresiones del terreno (cunetas), muros sólidos de concreto o el bloque del motor/ejes.",
+                  options: [
+                    { text: "Postura pecho tierra en una cuneta, detrás de muro sólido de concreto o bloque de motor/ejes, sin asomarse.", correct: true },
+                    { text: "Pararse detrás de los cristales o arbustos delgados para observar mejor.", correct: false },
+                    { text: "Correr por el centro del carril agitando la camisa para detener el tráfico.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Intentar subir nuevamente a la unidad robada para cubrirte sentado en el asiento del conductor.",
+                correct: false,
+                recovery: {
+                  errorContext: "Los vehículos en medio de un enfrentamiento suelen ser blanco directo y quedar sentado a la altura de las ventanas es altamente peligroso.",
+                  question: "Si te encuentras dentro de un vehículo detenido cuando inician detonaciones y no puedes retirarte con seguridad, ¿qué postura debes adoptar?",
+                  lesson: "Recostarte completamente por debajo de la línea de ventanas (pecho tierra en el piso de la unidad) hasta que sea seguro desplazarse.",
+                  options: [
+                    { text: "Abatirse por debajo de la línea de ventanas (pecho tierra en el piso) lejos de los cristales.", correct: true },
+                    { text: "Quedarse sentado erguido tocando el claxon.", correct: false },
+                    { text: "Sacar la cabeza por la ventanilla para pedir ayuda.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "R5_Disciplina_Digital_Ruta",
+            metricLabel: "Silencio Operativo y Cero Difusión Digital",
+            isInjection: true,
+            title: "Fase 5 (Inyección Ruta 4): Grabación y Redes Sociales en Resguardo",
+            situation: "Mientras permaneces resguardado pecho tierra en una cuneta junto con dos colaboradores, uno de ellos saca su teléfono con el volumen alto para grabar los disparos y transmitir en vivo en un grupo de Facebook de transportistas.",
+            question: "¿Qué instrucción debes darle de inmediato respecto al uso de celulares?",
+            options: [
+              {
+                text: "Indicarle en voz baja que detenga la grabación, silencie el celular, baje el brillo y no publique nada en redes sociales; grabar delata su ubicación y genera riesgo de represalias.",
+                correct: true
+              },
+              {
+                text: "Dejarlo transmitir en vivo pensando que si mucha gente lo ve en redes sociales la policía llegará más rápido.",
+                correct: false,
+                recovery: {
+                  errorContext: "Las transmisiones en vivo en redes sociales NO sustituyen al 911, delatan dónde estás escondido y exponen a represalias.",
+                  question: "¿Cuál es la política estricta de Solintegra sobre grabación y redes sociales durante un Código Café?",
+                  lesson: "Prohibido estrictamente grabar, tomar fotos o difundir en redes sociales durante o después del evento; el teléfono se usa en silencio y solo para contacto de auxilio seguro.",
+                  options: [
+                    { text: "Prohibición absoluta de grabar, fotografiar o difundir en redes sociales; mantener teléfonos en silencio y brillo mínimo.", correct: true },
+                    { text: "Grabar solo en formato horizontal y enviarlo a páginas de noticias locales.", correct: false },
+                    { text: "Usar el altavoz del celular para preguntar en grupos abiertos qué está pasando.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Pedirle que grabe 15 segundos y lo envíe de inmediato al grupo 'Emergencias Solintegra' para que los directores vean el enfrentamiento.",
+                correct: false,
+                recovery: {
+                  errorContext: "Incluso para uso interno, sacar el celular a grabar durante el evento pone en riesgo la vida y viola la disciplina de seguridad.",
+                  question: "¿Cuándo y cómo debe utilizarse el teléfono celular en un evento de conflicto armado?",
+                  lesson: "Durante el riesgo activo: en silencio y sin grabar. Una vez en un sitio seguro: exclusivamente para reportar al 911 y activar la cadena interna oficial.",
+                  options: [
+                    { text: "En silencio y sin grabar durante la amenaza; solo para reportar al 911 y a la cadena oficial (UIPC/SMA) una vez en sitio seguro.", correct: true },
+                    { text: "Para tomar selfies que prueben que estuviste en el lugar.", correct: false },
+                    { text: "Con tono máximo para que el grupo escuche si entra un mensaje.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "R6_Cadena_CodigoCafe_GPS_Ruta",
+            metricLabel: "Activación de Código Café, 911 y Solicitud GPS vía SMA/UIPC",
+            isInjection: true,
+            title: "Fase 6 (Inyección Ruta 5): Reporte Oficial y Activación de GPS",
+            situation: "El enfrentamiento termina y los sujetos huyen con la unidad. Logras resguardarte ileso en un comercio seguro fuera de la carretera. Debes activar el auxilio y lograr el rastreo del vehículo.",
+            question: "¿Cuál es la ruta correcta de notificación y solicitud de monitoreo GPS?",
+            options: [
+              {
+                text: "Llamar al 911 y reportar Código Café al Responsable de la UIPC / área de SMA (canal 'Unidad Interna de Protección Civil') indicando ubicación y estado físico; SMA / UIPC solicitará el monitoreo al área de GPS y escalará la información ejecutiva en 'Emergencias Solintegra'.",
+                correct: true
+              },
+              {
+                text: "Llamar a un compañero operador cercano para que pase por ti en su auto particular y juntos persigan la unidad robada mientras llaman directo a GPS.",
+                correct: false,
+                recovery: {
+                  errorContext: "Perseguir a los agresores por tu cuenta es una maniobra de riesgo extremo y rompe el protocolo de intervención policial.",
+                  question: "¿Quién realiza la persecución/recuperación de la unidad y cómo se activa el monitoreo GPS en SIGM?",
+                  lesson: "Solo las autoridades (911) intervienen físicamente. El colaborador notifica al Responsable de la UIPC o al área de SMA, quienes solicitan el monitoreo formal a GPS.",
+                  options: [
+                    { text: "Solo autoridades (911) intervienen; tú notificas al Responsable de la UIPC o al área de SMA y ellos solicitan el monitoreo al área de GPS.", correct: true },
+                    { text: "El operador y dos compañeros deben seguir el rastro del vehículo hasta encontrarlo.", correct: false },
+                    { text: "El operador llama directo a la aseguradora sin avisar al 911 ni a SMA.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Enviar mensajes desordenados pidiendo instrucciones tácticas dentro del grupo 'Emergencias Solintegra' sin llamar al 911 ni avisar a SMA/UIPC.",
+                correct: false,
+                recovery: {
+                  errorContext: "Confundiste los canales oficiales y omitiste el reporte primordial al 911.",
+                  question: "¿Cómo se utilizan correctamente los dos grupos oficiales de WhatsApp de Solintegra ante un Código Café?",
+                  lesson: "'Unidad Interna de Protección Civil' es para activación operativa e instrucciones de brigadas/UIPC; 'Emergencias Solintegra' es informativo para Directores y Subdirectores.",
+                  options: [
+                    { text: "'Unidad Interna de Protección Civil' para coordinación operativa/UIPC y 'Emergencias Solintegra' para comunicación informativa a Directores y Subdirectores, sumado al reporte al 911.", correct: true },
+                    { text: "Ambos grupos reemplazan al 911 y no hace falta avisar a la policía.", correct: false },
+                    { text: "Solo se avisa al terminar la semana en el reporte de kilometraje.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "R7_Permanencia_Punto_Seguro",
+            metricLabel: "Control de Salida Segura y No Retorno al Punto de Riesgo",
+            isInjection: true,
+            title: "Fase 7 (Inyección Ruta 6): Silencio Engañoso y Retorno Prematuro",
+            situation: "A los 5 minutos de silencio, una persona en el comercio te dice que 'ya se calmó la carretera' y te sugiere caminar de regreso al punto del bloqueo para buscar tu mochila o pedir aventón (raite) a cualquier vehículo que pase.",
+            question: "¿Qué decisión garantiza tu seguridad antes de moverte del punto de resguardo?",
+            options: [
+              {
+                text: "No regresar al punto del incidente ni subir a vehículos desconocidos; permanecer en el sitio seguro hasta la llegada de autoridades (911) y confirmación oficial del área de SMA o Jefe de Piso / Responsable de la UIPC.",
+                correct: true
+              },
+              {
+                text: "Caminar de regreso al lugar del bloqueo para recoger tus documentos y objetos tirados en el asfalto antes de que alguien se los lleve.",
+                correct: false,
+                recovery: {
+                  errorContext: "Volver al lugar de un conflicto armado reciente te expone a un segundo encuentro con agresores y altera indicios policiales.",
+                  question: "¿Quién valida que las condiciones son seguras para abandonar el resguardo y trasladarte?",
+                  lesson: "Debes permanecer en sitio seguro hasta contar con confirmación de autoridades (911) y autorización del área de SMA o Jefe de Piso / Responsable de la UIPC.",
+                  options: [
+                    { text: "El área de SMA o el Jefe de Piso / Responsable de la UIPC en coordinación con las autoridades (911).", correct: true },
+                    { text: "Cualquier comerciante o automovilista que diga que ya está tranquilo.", correct: false },
+                    { text: "Tu propio criterio después de esperar exactamente 3 minutos.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Hacer la parada a un vehículo particular desconocido en la carretera para volver rápido a tu base foránea.",
+                correct: false,
+                recovery: {
+                  errorContext: "Abordar un vehículo desconocido en una zona de conflicto activo representa un riesgo grave de secuestro o nueva agresión.",
+                  question: "¿Cómo debe gestionarse tu traslado seguro tras quedar varado por un robo con violencia en ruta?",
+                  lesson: "Permanecer en punto seguro visible y esperar el traslado coordinado con autoridades (911) y el equipo designado por SMA / Gerencia.",
+                  options: [
+                    { text: "Permanecer en el punto seguro hasta recibir apoyo verificado de autoridades (911) y traslado coordinado por SMA / Operaciones.", correct: true },
+                    { text: "Caminar por la orilla de la carretera hasta la siguiente caseta de cobro.", correct: false },
+                    { text: "Publicar tu ubicación exacta en redes sociales pidiendo que alguien pase por ti.", correct: false }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            metricKey: "R8_Cierre_Ruta_Juridico_RRHH",
+            metricLabel: "Cierre Post-Incidente, Preservación y Coordinación Integral",
+            isInjection: true,
+            title: "Fase 8 (Inyección Ruta 7): Atención Integral, Denuncia y Confidencialidad",
+            situation: "Llegan autoridades (911) y personal de apoyo de Solintegra. Presentas temblor y crisis nerviosa por la experiencia; además se debe dar trámite legal al robo de la unidad (y rescate de video si se trató de un autobús) y un medio local te pide una entrevista rápida.",
+            question: "¿Qué acciones completan correctamente el protocolo post-incidente de Solintegra?",
+            options: [
+              {
+                text: "Priorizar valoración médica/apoyo emocional, no dar entrevistas ni difundir en redes, preservar cualquier evidencia intacta y colaborar con el cierre coordinado entre SMA, Gerencia, Jurídico (denuncia, GPS y video si fue autobús) y RRHH (apoyo psicológico).",
+                correct: true
+              },
+              {
+                text: "Rechazar atención médica o apoyo de RRHH porque 'no tienes heridas físicas', dar una entrevista breve a una página de noticias y pedir otra unidad para terminar el turno hoy mismo.",
+                correct: false,
+                recovery: {
+                  errorContext: "Ignorar una crisis nerviosa compromete la seguridad vial y dar declaraciones públicas viola la confidencialidad operativa.",
+                  question: "¿Qué áreas corporativas intervienen en el cierre post-incidente y qué regla aplica frente a medios o redes?",
+                  lesson: "Intervienen SMA (reporte/control), Gerencia (comunicación oficial), Jurídico (denuncia/GPS/video si es autobús) y RRHH (contención psicológica). Cero entrevistas o difusión en redes por personal no autorizado.",
+                  options: [
+                    { text: "Coordinación formal entre SMA, Gerencia, Jurídico y RRHH, manteniendo prohibición total de entrevistas o publicaciones en redes sociales.", correct: true },
+                    { text: "Únicamente el operador y el despachador de ruta; es bueno avisar a noticieros locales.", correct: false },
+                    { text: "No se levanta denuncia ni se informa a RRHH si no hubo lesionados físicos.", correct: false }
+                  ]
+                }
+              },
+              {
+                text: "Entregar las llaves de repuesto o mover pertenencias del lugar del incidente antes del peritaje, y compartir la ubicación GPS en un grupo abierto de transportistas.",
+                correct: false,
+                recovery: {
+                  errorContext: "Alterar indicios y divulgar datos de GPS a terceros no autorizados entorpece la investigación y expone al personal.",
+                  question: "¿Quién canaliza oficialmente la trazabilidad GPS, las grabaciones (en caso de autobús) y la denuncia ante autoridades?",
+                  lesson: "La información GPS y el respaldo de video (exclusivo de autobuses) se entregan formalmente a las autoridades mediante la coordinación de SMA y Jurídico.",
+                  options: [
+                    { text: "Se canalizan formalmente hacia las autoridades mediante la coordinación interna de SMA y Jurídico, preservando siempre la confidencialidad.", correct: true },
+                    { text: "Se comparten en grupos públicos de transportistas para que cualquiera busque la unidad.", correct: false },
+                    { text: "Se borran las grabaciones del autobús para evitar trámites legales.", correct: false }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    const BASE_METADATA = {
+      panuco1:          { label: "Base Poza Rica — Pánuco I", scenario: "base", forced: false },
+      panuco2:          { label: "Base Poza Rica — Pánuco II", scenario: "base", forced: false },
+      poza_rica_ruta:   { label: "Base Poza Rica — Operación en Tránsito / Ruta", scenario: "ruta", forced: true },
+      foranea_naranjos: { label: "Base Foránea — Naranjos", scenario: "ruta", forced: true },
+      foranea_altamira: { label: "Base Foránea — Altamira", scenario: "ruta", forced: true },
+      foranea_veracruz: { label: "Base Foránea — Veracruz", scenario: "ruta", forced: true },
+      foranea_cdmx:     { label: "Base Foránea — CDMX", scenario: "ruta", forced: true },
+      foranea_sji:      { label: "Base Foránea — San José Iturbide / ARTC", scenario: "ruta", forced: true },
+      foranea_otra:     { label: "Otra Base Foránea", scenario: "ruta", forced: true }
+    };
+
+    // =========================================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      nombre: "",
+      baseKey: "",
+      baseLabel: "",
+      area: "",
+      scenarioKey: "",
+      attempts: 0,
+      currentPhaseIdx: 0,
+      mode: "start", // start | main | recovery | fail | success
+      activeRecovery: null,
+      phaseResults: [], // { metricKey, metricLabel, status, elapsedSec }
+      simStartTimestamp: 0,
+      stepStartTimestamp: 0,
+      timerInterval: null,
+      remainingSec: 0,
+      maxSec: 45,
+      folio: "",
+      finishedAt: "",
+      totalTimeSec: 0,
+      avgTimeSec: 0
+    };
+
+    // =========================================================================
+    // UTILIDADES UI (TOASTS, SHUFFLE, STORAGE)
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s";
+        setTimeout(() => toast.remove(), 320);
+      }, 3600);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
+
+    function generateFolio() {
+      const now = new Date();
+      const ymd = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getDate()).padStart(2,"0")}`;
+      const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const prefix = state.scenarioKey === "base" ? "CC-PR" : "CC-RT";
+      return `SIGM-${prefix}-${ymd}-${rand}`;
+    }
+
+    function getFormattedNow() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function loadLocalRecords() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalRecord(record) {
+      try {
+        const list = loadLocalRecords();
+        list.push(record);
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        // Storage unavailable
+      }
+    }
+
+    function switchView(viewId) {
+      ["viewStart", "viewGame", "viewFail", "viewSuccess"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // TEMPORIZADOR REAL EN VIVO
+    // =========================================================================
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer(limitSeconds) {
+      stopTimer();
+      state.maxSec = limitSeconds;
+      state.remainingSec = limitSeconds;
+      state.stepStartTimestamp = Date.now();
+      updateTimerVisual();
+
+      state.timerInterval = setInterval(() => {
+        const elapsed = (Date.now() - state.stepStartTimestamp) / 1000;
+        state.remainingSec = Math.max(0, state.maxSec - elapsed);
+        updateTimerVisual();
+
+        if (state.remainingSec <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 200);
+    }
+
+    function updateTimerVisual() {
+      const el = document.getElementById("hudTimer");
+      const bar = document.getElementById("timerBarFill");
+      const pct = Math.max(0, (state.remainingSec / state.maxSec) * 100);
+
+      el.textContent = formatClock(state.remainingSec);
+      bar.style.width = `${pct}%`;
+
+      el.classList.remove("warn", "crit");
+      if (state.remainingSec <= 10) {
+        el.classList.add("crit");
+        bar.style.backgroundColor = "#EF4444";
+      } else if (state.remainingSec <= 20) {
+        el.classList.add("warn");
+        bar.style.backgroundColor = "#F59E0B";
+      } else {
+        bar.style.backgroundColor = "#38BDF8";
+      }
+    }
+
+    function handleTimeout() {
+      const scenario = SCENARIOS[state.scenarioKey];
+      const phase = scenario.phases[state.currentPhaseIdx];
+      state.mode = "fail";
+      document.getElementById("failReasonText").textContent =
+        `TIEMPO AGOTADO en ${phase.title} (Límite: ${state.maxSec} segundos). En una emergencia Código Café, la parálisis por duda expone la vida del personal.`;
+      document.getElementById("failLessonText").textContent =
+        "Lee con atención el escenario y toma tu decisión antes de que el cronómetro llegue a 00:00. Recuerda priorizar siempre la preservación de la vida, el resguardo físico y la cadena oficial de comunicación.";
+      switchView("viewFail");
+    }
+
+    // =========================================================================
+    // MOTOR DEL SIMULADOR
+    // =========================================================================
+    function updateScenarioPreview() {
+      const baseKey = document.getElementById("selectBase").value;
+      const preview = document.getElementById("scenarioPreview");
+      const titleEl = document.getElementById("scenarioPreviewTitle");
+      const descEl = document.getElementById("scenarioPreviewDesc");
+
+      if (!baseKey || !BASE_METADATA[baseKey]) {
+        preview.classList.add("hidden");
+        return;
+      }
+
+      const meta = BASE_METADATA[baseKey];
+      const sc = SCENARIOS[meta.scenario];
+      preview.classList.remove("hidden");
+      preview.classList.toggle("warn", meta.scenario === "ruta");
+
+      const note = baseKey.startsWith("foranea_")
+        ? " (Asignación automática exclusiva para Bases Foráneas)"
+        : "";
+
+      titleEl.textContent = `Escenario Asignado: ${sc.title}${note}`;
+      descEl.textContent = sc.description;
+    }
+
+    function beginAttempt(isRetry = false) {
+      if (!isRetry) {
+        const nombre = document.getElementById("inputNombre").value.trim();
+        const baseKey = document.getElementById("selectBase").value;
+        const area = document.getElementById("selectArea").value;
+
+        if (nombre.length < 5) {
+          showToast("Ingresa tu nombre completo (mínimo nombre y apellido).", "error");
+          return;
+        }
+        if (!baseKey) {
+          showToast("Selecciona tu base operativa para asignar el escenario.", "error");
+          return;
+        }
+        if (!area) {
+          showToast("Selecciona tu área o departamento.", "error");
+          return;
+        }
+
+        state.nombre = nombre;
+        state.baseKey = baseKey;
+        state.baseLabel = BASE_METADATA[baseKey].label;
+        state.area = area;
+        state.scenarioKey = BASE_METADATA[baseKey].scenario;
+      }
+
+      state.attempts += 1;
+      state.currentPhaseIdx = 0;
+      state.mode = "main";
+      state.activeRecovery = null;
+      state.phaseResults = [];
+      state.simStartTimestamp = Date.now();
+
+      switchView("viewGame");
+      renderCurrentPhase();
+    }
+
+    function renderCurrentPhase() {
+      const scenario = SCENARIOS[state.scenarioKey];
+      const totalPhases = scenario.phases.length;
+      const phase = scenario.phases[state.currentPhaseIdx];
+
+      document.getElementById("hudScenarioLabel").textContent =
+        `${scenario.shortName} — Fase ${state.currentPhaseIdx + 1} de ${totalPhases}`;
+      document.getElementById("hudUserLabel").textContent =
+        `${state.nombre} • ${state.baseLabel} • Intento #${state.attempts}`;
+
+      const pct = Math.round((state.currentPhaseIdx / totalPhases) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      const tagEl = document.getElementById("phaseTag");
+      const titleEl = document.getElementById("phaseTitle");
+      const sitEl = document.getElementById("situationBox");
+      const qEl = document.getElementById("questionPrompt");
+      const listEl = document.getElementById("optionsList");
+
+      tagEl.className = "tag-phase mono";
+      sitEl.className = "situation-box";
+      listEl.innerHTML = "";
+
+      if (state.mode === "main") {
+        if (phase.isInjection) {
+          tagEl.classList.add("injection");
+          sitEl.classList.add("injection");
+          tagEl.textContent = `INYECCIÓN CRÍTICA • FASE ${state.currentPhaseIdx + 1} DE ${totalPhases}`;
+        } else {
+          tagEl.textContent = `FASE ${state.currentPhaseIdx + 1} DE ${totalPhases} • PROTOCOLO BASE`;
+        }
+
+        titleEl.textContent = phase.title;
+        sitEl.textContent = phase.situation;
+        qEl.textContent = phase.question;
+
+        const shuffled = shuffleArray(phase.options);
+        const letters = ["A", "B", "C", "D"];
+
+        shuffled.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="opt-letter mono">${letters[idx]}</span><span>${opt.text}</span>`;
+          btn.addEventListener("click", () => handleMainAnswer(opt));
+          listEl.appendChild(btn);
+        });
+
+        startTimer(CONFIG.LIMIT_MAIN_SECONDS);
+      } else if (state.mode === "recovery") {
+        const rec = state.activeRecovery;
+        tagEl.classList.add("recovery");
+        sitEl.classList.add("recovery");
+        tagEl.textContent = `SEGUNDA OPORTUNIDAD • PREGUNTA DE RECUPERACIÓN (FASE ${state.currentPhaseIdx + 1})`;
+
+        titleEl.textContent = "Alerta de Procedimiento: Corrige el Criterio para Continuar";
+        sitEl.innerHTML = `<strong>Riesgo generado por tu decisión anterior:</strong> ${rec.errorContext}<br/><br/>Demuestra tu conocimiento del protocolo SIGM respondiendo correctamente esta pregunta de recuperación. Si vuelves a fallar, el simulacro se detendrá.`;
+        qEl.textContent = rec.question;
+
+        const shuffled = shuffleArray(rec.options);
+        const letters = ["A", "B", "C", "D"];
+
+        shuffled.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="opt-letter mono">${letters[idx]}</span><span>${opt.text}</span>`;
+          btn.addEventListener("click", () => handleRecoveryAnswer(opt));
+          listEl.appendChild(btn);
+        });
+
+        startTimer(CONFIG.LIMIT_RECOVERY_SECONDS);
+      }
+    }
+
+    function handleMainAnswer(option) {
+      stopTimer();
+      const elapsed = Number(((Date.now() - state.stepStartTimestamp) / 1000).toFixed(1));
+      const scenario = SCENARIOS[state.scenarioKey];
+      const phase = scenario.phases[state.currentPhaseIdx];
+
+      if (option.correct) {
+        state.phaseResults.push({
+          phaseNum: state.currentPhaseIdx + 1,
+          metricKey: phase.metricKey,
+          metricLabel: phase.metricLabel,
+          status: "Correcto a la primera",
+          elapsedSec: elapsed
+        });
+        advanceOrComplete();
+      } else {
+        // Ir a segunda oportunidad / recuperación
+        state.mode = "recovery";
+        state.activeRecovery = {
+          ...option.recovery,
+          firstElapsedSec: elapsed
+        };
+        showToast("Decisión riesgosa detectada. Responde la pregunta de recuperación.", "error");
+        renderCurrentPhase();
+      }
+    }
+
+    function handleRecoveryAnswer(option) {
+      stopTimer();
+      const recElapsed = Number(((Date.now() - state.stepStartTimestamp) / 1000).toFixed(1));
+      const scenario = SCENARIOS[state.scenarioKey];
+      const phase = scenario.phases[state.currentPhaseIdx];
+
+      if (option.correct) {
+        const totalStepElapsed = Number((state.activeRecovery.firstElapsedSec + recElapsed).toFixed(1));
+        state.phaseResults.push({
+          phaseNum: state.currentPhaseIdx + 1,
+          metricKey: phase.metricKey,
+          metricLabel: phase.metricLabel,
+          status: "Requirió recuperación",
+          elapsedSec: totalStepElapsed
+        });
+        state.activeRecovery = null;
+        state.mode = "main";
+        showToast("Criterio corregido. Continúas en el simulacro.", "success");
+        advanceOrComplete();
+      } else {
+        state.mode = "fail";
+        document.getElementById("failReasonText").textContent =
+          `FALLA CRÍTICA en ${phase.title}: No superaste la pregunta de recuperación.`;
+        document.getElementById("failLessonText").textContent = state.activeRecovery.lesson;
+        state.activeRecovery = null;
+        switchView("viewFail");
+      }
+    }
+
+    function advanceOrComplete() {
+      const scenario = SCENARIOS[state.scenarioKey];
+      if (state.currentPhaseIdx + 1 >= scenario.phases.length) {
+        completeSimulation();
+      } else {
+        state.currentPhaseIdx += 1;
+        state.mode = "main";
+        renderCurrentPhase();
+      }
+    }
+
+    function completeSimulation() {
+      stopTimer();
+      state.mode = "success";
+      state.folio = generateFolio();
+      state.finishedAt = getFormattedNow();
+      state.totalTimeSec = Math.max(1, Math.round((Date.now() - state.simStartTimestamp) / 1000));
+      state.avgTimeSec = Number((state.totalTimeSec / state.phaseResults.length).toFixed(1));
+
+      const firstTryCount = state.phaseResults.filter(r => r.status === "Correcto a la primera").length;
+      const recoveryCount = state.phaseResults.filter(r => r.status === "Requirió recuperación").length;
+      const scenario = SCENARIOS[state.scenarioKey];
+
+      document.getElementById("successSummaryText").textContent =
+        `${state.nombre.toUpperCase()} completó exitosamente las ${state.phaseResults.length} fases de "${scenario.title}" (${state.baseLabel}).`;
+      document.getElementById("resFolio").textContent = state.folio;
+      document.getElementById("resFirstTry").textContent = `${firstTryCount} / ${state.phaseResults.length}`;
+      document.getElementById("resRecoveries").textContent = `${recoveryCount}`;
+      document.getElementById("resTime").textContent = `${formatClock(state.totalTimeSec)} (${state.avgTimeSec}s)`;
+
+      const tbody = document.querySelector("#resDetailTable tbody");
+      tbody.innerHTML = "";
+      state.phaseResults.forEach(r => {
+        const tr = document.createElement("tr");
+        const badgeClass = r.status === "Correcto a la primera" ? "badge-ok" : "badge-warn";
+        tr.innerHTML = `
+          <td class="mono">Fase ${r.phaseNum}</td>
+          <td>${r.metricLabel}</td>
+          <td><span class="badge ${badgeClass}">${r.status}</span></td>
+          <td class="mono">${r.elapsedSec}s</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const payload = {
+        token: CONFIG.WEBHOOK_TOKEN,
+        fecha: state.finishedAt,
+        folio: state.folio,
+        nombre: state.nombre,
+        base_operativa: state.baseLabel,
+        area: state.area,
+        escenario: scenario.shortName,
+        intentos: state.attempts,
+        tiempo_total_seg: state.totalTimeSec,
+        tiempo_promedio_seg: state.avgTimeSec,
+        aciertos_primera: firstTryCount,
+        recuperaciones: recoveryCount,
+        f1: state.phaseResults[0]?.status || "",
+        f2: state.phaseResults[1]?.status || "",
+        f3: state.phaseResults[2]?.status || "",
+        f4: state.phaseResults[3]?.status || "",
+        f5: state.phaseResults[4]?.status || "",
+        f6: state.phaseResults[5]?.status || "",
+        f7: state.phaseResults[6]?.status || "",
+        f8: state.phaseResults[7]?.status || ""
+      };
+
+      saveLocalRecord(payload);
+      sendToGoogleSheets(payload);
+      switchView("viewSuccess");
+    }
+
+    // =========================================================================
+    // ENVÍO A GOOGLE SHEETS (APPS SCRIPT WEBHOOK)
+    // =========================================================================
+    async function sendToGoogleSheets(payload) {
+      const box = document.getElementById("syncStatusBox");
+
+      if (!CONFIG.WEBHOOK_URL || CONFIG.WEBHOOK_URL.includes("PEGA_AQUI")) {
+        box.className = "sync-status warn";
+        box.textContent = "Modo prueba local: Descarga tu Constancia PDF y envíala por correo a SMA. (Webhook de Google Sheets pendiente de configurar).";
+        return;
+      }
+
+      box.className = "sync-status";
+      box.textContent = "Enviando resultados a la base central de SMA (Google Sheets)...";
+
+      try {
+        await fetch(CONFIG.WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        box.className = "sync-status ok";
+        box.textContent = "Evaluación enviada correctamente al registro central de SMA. Ahora descarga tu Constancia PDF y adjúntala en respuesta al correo.";
+      } catch (err) {
+        box.className = "sync-status warn";
+        box.textContent = "No fue posible confirmar la sincronización por red. Tu Constancia PDF es válida como evidencia oficial; descárgala y envíala a SMA.";
+      }
+    }
+
+    // =========================================================================
+    // GENERACIÓN DE CONSTANCIA PDF (CON ACENTOS UTF-8 / WINANSI Y FOLIO)
+    // =========================================================================
+    function downloadCertificatePDF() {
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("No se pudo cargar el generador PDF. Verifica tu conexión a internet.", "error");
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const scenario = SCENARIOS[state.scenarioKey];
+      const firstTryCount = state.phaseResults.filter(r => r.status === "Correcto a la primera").length;
+      const recoveryCount = state.phaseResults.filter(r => r.status === "Requirió recuperación").length;
+
+      // Marco corporativo exterior
+      doc.setDrawColor(15, 23, 42);
+      doc.setLineWidth(1.4);
+      doc.rect(10, 10, 190, 277);
+      doc.setDrawColor(120, 53, 15);
+      doc.setLineWidth(0.5);
+      doc.rect(13, 13, 184, 271);
+
+      // Banda superior Navy
+      doc.setFillColor(15, 23, 42);
+      doc.rect(13, 13, 184, 34, "F");
+      doc.setFillColor(120, 53, 15);
+      doc.rect(13, 47, 184, 3, "F");
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text("SOLINTEGRA DEL GOLFO DE MÉXICO (SIGM)", 105, 26, { align: "center" });
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.setTextColor(203, 213, 225);
+      doc.text("DEPARTAMENTO DE SEGURIDAD, SALUD Y MEDIO AMBIENTE (SMA)", 105, 34, { align: "center" });
+      doc.setFontSize(9);
+      doc.setTextColor(254, 243, 199);
+      doc.text("PROTOCOLO CÓDIGO CAFÉ  |  REGISTRO SIGM-SMA-SIM-03", 105, 42, { align: "center" });
+
+      // Título principal
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(20);
+      doc.text("CONSTANCIA DE CAPACITACIÓN", 105, 68, { align: "center" });
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11.5);
+      doc.setTextColor(71, 85, 105);
+      doc.text("El Departamento de SMA otorga la presente constancia a:", 105, 81, { align: "center" });
+
+      // Nombre del colaborador
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(18);
+      doc.setTextColor(30, 58, 138);
+      doc.text(state.nombre.toUpperCase(), 105, 96, { align: "center" });
+      doc.setDrawColor(203, 213, 225);
+      doc.setLineWidth(0.4);
+      doc.line(35, 100, 175, 100);
+
+      // Cuerpo
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11);
+      doc.setTextColor(30, 41, 59);
+      doc.text("Por haber acreditado satisfactoriamente el Simulacro de Gabinete Interactivo:", 105, 113, { align: "center" });
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13.5);
+      doc.setTextColor(120, 53, 15);
+      doc.text("ROBO CON VIOLENCIA Y CONFLICTO ARMADO (CÓDIGO CAFÉ)", 105, 124, { align: "center" });
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.setTextColor(15, 23, 42);
+      doc.text(`Escenario Evaluado: ${scenario.shortName}`, 105, 133, { align: "center" });
+
+      // Cuadro de metadatos y métricas
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(203, 213, 225);
+      doc.roundedRect(22, 145, 166, 56, 3, 3, "FD");
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text("DATOS DE ACREDITACIÓN Y DESEMPEÑO", 28, 154);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.setTextColor(51, 65, 85);
+
+      const leftX = 28;
+      const rightX = 112;
+      doc.text(`Folio único: ${state.folio}`, leftX, 164);
+      doc.text(`Fecha y hora: ${state.finishedAt}`, leftX, 172);
+      doc.text(`Base operativa: ${state.baseLabel}`, leftX, 180);
+      doc.text(`Área: ${state.area}`, leftX, 188);
+
+      doc.text(`Intentos realizados: ${state.attempts}`, rightX, 164);
+      doc.text(`Aciertos a la primera: ${firstTryCount} de ${state.phaseResults.length}`, rightX, 172);
+      doc.text(`Preguntas de recuperación: ${recoveryCount}`, rightX, 180);
+      doc.text(`Tiempo total: ${formatClock(state.totalTimeSec)} (Prom. ${state.avgTimeSec}s)`, rightX, 188);
+
+      // Resumen de fases
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text("RESUMEN DE CRITERIOS EVALUADOS (8 FASES):", 22, 212);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      let y = 219;
+      state.phaseResults.forEach(r => {
+        doc.setTextColor(51, 65, 85);
+        doc.text(`• Fase ${r.phaseNum} — ${r.metricLabel}`, 24, y);
+        if (r.status === "Correcto a la primera") {
+          doc.setTextColor(22, 101, 52);
+        } else {
+          doc.setTextColor(146, 64, 14);
+        }
+        doc.text(`${r.status} (${r.elapsedSec}s)`, 186, y, { align: "right" });
+        y += 6;
+      });
+
+      // Pie de firma institucional
+      doc.setDrawColor(148, 163, 184);
+      doc.line(65, 271, 145, 271);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9);
+      doc.setTextColor(15, 23, 42);
+      doc.text("Departamento de SMA / Responsable de la UIPC", 105, 276, { align: "center" });
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Solintegra del Golfo de México (SIGM) • Poza Rica, Veracruz", 105, 281, { align: "center" });
+
+      const safeName = state.nombre
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9]+/g, "_")
+        .replace(/^_|_$/g, "");
+
+      doc.save(`Constancia_CodigoCafe_${safeName || "Colaborador"}_${state.folio}.pdf`);
+      showToast("Constancia PDF generada y descargada.", "success");
+    }
+
+    // =========================================================================
+    // PANEL DE JEFATURA SMA (RESPALDO LOCAL Y CSV EXCEL UTF-8 BOM)
+    // =========================================================================
+    function renderAdminTable() {
+      const records = loadLocalRecords();
+      const tbody = document.querySelector("#adminTable tbody");
+      tbody.innerHTML = "";
+
+      const banner = document.getElementById("webhookInfoBanner");
+      if (!CONFIG.WEBHOOK_URL || CONFIG.WEBHOOK_URL.includes("PEGA_AQUI")) {
+        banner.className = "sync-status warn";
+        banner.textContent = "Google Sheets Webhook: NO CONFIGURADO aún (pega tu URL de Apps Script en CONFIG.WEBHOOK_URL).";
+      } else {
+        banner.className = "sync-status ok";
+        banner.textContent = "Google Sheets Webhook: CONECTADO. Cada acreditación se envía en tiempo real a tu hoja de cálculo.";
+      }
+
+      if (!records.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="9" style="text-align:center; color:#64748B; padding:18px;">No hay registros guardados en este dispositivo todavía.</td>`;
+        tbody.appendChild(tr);
+        return;
+      }
+
+      records.slice().reverse().forEach(rec => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="mono">${rec.fecha}</td>
+          <td class="mono">${rec.folio}</td>
+          <td>${rec.nombre}</td>
+          <td>${rec.base_operativa}</td>
+          <td>${rec.escenario}</td>
+          <td class="mono">${rec.intentos}</td>
+          <td class="mono">${rec.aciertos_primera}</td>
+          <td class="mono">${rec.recuperaciones}</td>
+          <td class="mono">${rec.tiempo_total_seg}s</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportLocalCsv() {
+      const records = loadLocalRecords();
+      if (!records.length) {
+        showToast("No hay registros locales para exportar.", "error");
+        return;
+      }
+
+      const headers = [
+        "Fecha", "Folio", "Nombre", "Base_Operativa", "Area", "Escenario",
+        "Intentos", "Tiempo_Total_Seg", "Tiempo_Promedio_Seg",
+        "Aciertos_Primera", "Recuperaciones",
+        "Fase_1", "Fase_2", "Fase_3", "Fase_4", "Fase_5", "Fase_6", "Fase_7", "Fase_8"
+      ];
+
+      const escapeCsv = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
+
+      const rows = records.map(r => [
+        r.fecha, r.folio, r.nombre, r.base_operativa, r.area, r.escenario,
+        r.intentos, r.tiempo_total_seg, r.tiempo_promedio_seg,
+        r.aciertos_primera, r.recuperaciones,
+        r.f1, r.f2, r.f3, r.f4, r.f5, r.f6, r.f7, r.f8
+      ].map(escapeCsv).join(","));
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Data_Simulacro_CodigoCafe_SIGM_${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Archivo CSV exportado correctamente.", "success");
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.getElementById("selectBase").addEventListener("change", updateScenarioPreview);
+    document.getElementById("btnStartSim").addEventListener("click", () => beginAttempt(false));
+    document.getElementById("btnRetry").addEventListener("click", () => beginAttempt(true));
+    document.getElementById("btnDownloadPdf").addEventListener("click", downloadCertificatePDF);
+
+    document.getElementById("btnNewSession").addEventListener("click", () => {
+      stopTimer();
+      state.attempts = 0;
+      state.nombre = "";
+      document.getElementById("inputNombre").value = "";
+      document.getElementById("selectBase").value = "";
+      document.getElementById("selectArea").value = "";
+      document.getElementById("scenarioPreview").classList.add("hidden");
+      switchView("viewStart");
+    });
+
+    // Modal Jefatura SMA
+    document.getElementById("btnOpenAdmin").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.remove("hidden");
+    });
+
+    document.getElementById("btnCloseAdmin").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnUnlockAdmin").addEventListener("click", () => {
+      const pin = document.getElementById("inputAdminPin").value.trim();
+      if (pin === CONFIG.ADMIN_PIN) {
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminDataView").classList.remove("hidden");
+        renderAdminTable();
+      } else {
+        showToast("Clave de Jefatura SMA incorrecta.", "error");
+      }
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", exportLocalCsv);
+
+    document.getElementById("btnClearLocal").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(CONFIG.STORAGE_KEY);
+        renderAdminTable();
+        showToast("Respaldo local limpiado.", "success");
+      } catch (e) {
+        showToast("No se pudo limpiar el almacenamiento local.", "error");
+      }
+    });
+  </script>
+</body>
+</html>
